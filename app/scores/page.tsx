@@ -16,7 +16,7 @@ export default async function Scores({ searchParams }: { searchParams: Promise<{
       <header className="pagehead"><div className="wrap"><h1>Results</h1><p className="lede">Every EuroLeague game, round by round.</p></div></header>
       <section className="band"><div className="wrap">
         {all.length > 0 && (
-          <nav className="chips scrollx" aria-label="Rounds">
+          <nav className="chips" aria-label="Rounds">
             {all.map((r) => <Link key={r.round} className="chip" aria-current={r.round === round ? "page" : undefined} href={`/scores?round=${encodeURIComponent(r.round)}`}>{r.round}</Link>)}
           </nav>
         )}

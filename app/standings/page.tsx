@@ -14,8 +14,8 @@ export default async function Standings() {
       <section className="band"><div className="wrap">
         {rows.length ? (
           <>
-            <div className="scroll"><table className="table">
-              <thead><tr><th className="n">#</th><th>Club</th><th className="n">GP</th><th className="n">W</th><th className="n">L</th><th className="n">Win %</th><th className="n">PF</th><th className="n">PA</th><th className="n">Diff</th></tr></thead>
+            <div><table className="table">
+              <thead><tr><th className="n">#</th><th>Club</th><th className="n opt">GP</th><th className="n">W</th><th className="n">L</th><th className="n">Win %</th><th className="n opt">PF</th><th className="n opt">PA</th><th className="n">Diff</th></tr></thead>
               <tbody>{rows.map((s, i) => {
                 const c = crestFor(clubs, s.code, s.name);
                 const d = s.pf - s.pa;
@@ -23,9 +23,9 @@ export default async function Standings() {
                   <tr key={s.name} className={i < 6 ? "z1" : i < 10 ? "z2" : ""}>
                     <td className="n">{i + 1}</td>
                     <td><span className="cl"><Crest src={c?.crest} club={c?.catalog} name={s.name} size={24} />{c ? <Link href={`/clubs/${c.key}`}>{s.name}</Link> : s.name}</span></td>
-                    <td className="n">{s.played}</td><td className="n">{s.won}</td><td className="n">{s.lost}</td>
+                    <td className="n opt">{s.played}</td><td className="n">{s.won}</td><td className="n">{s.lost}</td>
                     <td className="n"><span className="pct"><span className="pbar" aria-hidden="true"><span style={{ ["--w" as string]: `${(s.won / s.played) * 100}%` }} /></span>{(s.won / s.played).toFixed(3).replace(/^0/, "")}</span></td>
-                    <td className="n">{s.pf}</td><td className="n">{s.pa}</td><td className="n">{d > 0 ? `+${d}` : d}</td>
+                    <td className="n opt">{s.pf}</td><td className="n opt">{s.pa}</td><td className="n">{d > 0 ? `+${d}` : d}</td>
                   </tr>
                 );
               })}</tbody>

@@ -86,11 +86,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="band railband">
+      <section className="band">
         <div className="wrap">
           <div className="headrow"><h2 className="h2">Meet the clubs</h2><Link className="more" href="/clubs">See all {clubs.length} →</Link></div>
-        </div>
-        <div className="rail" tabIndex={0} aria-label="EuroLeague clubs">
+        <div className="rail">
           {rail.map((c) => {
             const cat = c.catalog;
             const col = cat ? (cat.colors[0] === "#ffffff" ? cat.colors[1] : cat.colors[0]) : "#ff6b1a";
@@ -104,6 +103,7 @@ export default async function Home() {
               </Link>
             );
           })}
+        </div>
         </div>
       </section>
 

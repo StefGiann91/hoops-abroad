@@ -15,7 +15,7 @@ h1{font-size:clamp(40px,6vw,72px)}
 h2,.h2{font-size:clamp(26px,3.2vw,36px)}
 h3,.h3{font-size:20px;font-weight:700}
 p{margin:.6em 0;max-width:70ch}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.wrap{max-width:1680px;margin:0 auto;padding:0 max(4vw,16px)}
 .band{padding:clamp(40px,6vw,80px) 0}
 .band.alt{background:var(--surface)}
 .lede{font-size:18px;color:var(--muted);max-width:60ch}
@@ -367,10 +367,9 @@ kbd{font:600 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;border:1px 
 @media(max-width:820px){.statstrip{grid-template-columns:repeat(2,minmax(0,1fr))}.statstrip>div:nth-child(3){border-left:0;padding-left:0}.statstrip>div:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* club rail: horizontal, snapping */
-.railband{overflow:hidden}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(4vw,16px) 26px;scroll-padding:0 max(4vw,16px);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-@media(min-width:1260px){.rail{padding-left:calc((100vw - 1200px)/2 + max(4vw,16px));scroll-padding-left:calc((100vw - 1200px)/2 + max(4vw,16px))}}
-.railcard{flex:0 0 220px;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;min-height:250px;border-radius:18px;border:1px solid var(--line);text-decoration:none;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--club) 26%,var(--surface)) 0%,var(--surface) 55%)}
+.rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+@media(max-width:600px){.railcard{min-height:190px;padding:16px}.railcard b{font-size:20px}.rcode{font-size:64px}}
+.railcard{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;min-height:250px;border-radius:18px;border:1px solid var(--line);text-decoration:none;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--club) 26%,var(--surface)) 0%,var(--surface) 55%)}
 .railcard .crest{margin-bottom:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
 .railcard b{font-family:Archivo,sans-serif;font-stretch:condensed;font-size:24px;font-weight:800;line-height:1.05}
 .railcard small{color:var(--muted)}
@@ -434,3 +433,6 @@ kbd{font:600 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;border:1px 
 @keyframes pinpulse{50%{stroke-width:8;stroke-opacity:.5}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tktrack{overflow-x:auto}}
+
+/* no sideways scrolling: tables shrink to fit */
+@media(max-width:700px){.table .opt{display:none}.table th,.table td{padding-left:6px;padding-right:6px}.cl{white-space:normal}.table{font-size:14px}}
