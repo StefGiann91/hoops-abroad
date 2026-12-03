@@ -20,13 +20,13 @@ export default function Results({ results, clubs, showDate = true }: { results: 
         ];
         const lead = fin ? Math.sign(r.home_score! - r.away_score!) : 0;
         return (
-          <article className="card game" key={r.id}>
+          <article className="card game glow" key={r.id}>
             <div className="gmeta"><span>{fin ? "Final" : "Upcoming"}</span>{showDate && <span>{day(r.played_on)}</span>}<span>{r.round}</span></div>
             {sides.map((s) => {
               const club = crestFor(clubs, s.c, s.n);
               const won = fin && ((s.home && lead > 0) || (!s.home && lead < 0));
               return (
-                <div className={`gteam${fin && !won ? " lost" : ""}`} key={String(s.home)}>
+                <div className={`gteam${fin && !won ? " lost" : ""}${won ? " won" : ""}`} key={String(s.home)}>
                   <Crest src={club?.crest} club={club?.catalog} name={s.n} size={28} />
                   {club ? <Link href={`/clubs/${club.key}`}>{s.n}</Link> : <span>{s.n}</span>}
                   {s.home && <small>Home</small>}
@@ -34,6 +34,7 @@ export default function Results({ results, clubs, showDate = true }: { results: 
                 </div>
               );
             })}
+            {fin && <div className="margin" aria-hidden="true"><span style={{ ["--p" as string]: `${50 + Math.max(-45, Math.min(45, (r.home_score! - r.away_score!) * 2.2))}%` }} /></div>}
           </article>
         );
       })}

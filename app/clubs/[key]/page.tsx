@@ -23,10 +23,11 @@ export default async function ClubPage({ params }: { params: Promise<{ key: stri
   return (
     <>
       <header className="pagehead clubhead" style={{ ["--club" as string]: cat ? (cat.colors[0] === "#ffffff" ? cat.colors[1] : cat.colors[0]) : "var(--accent)" }}>
+        <span className="watermark" aria-hidden="true">{cat?.short ?? c.code}</span>
         <div className="wrap">
           <Link href="/clubs" className="back">← All clubs</Link>
           <div className="ch">
-            <Crest src={c.crest} club={cat} name={c.name} size={104} />
+            <span className="floaty"><Crest src={c.crest} club={cat} name={c.name} size={104} /></span>
             <div>
               <h1>{c.name}</h1>
               <p className="lede">{[c.city, c.country].filter(Boolean).join(", ")}{cat ? ` · ${cat.league}` : ""}{c.arena ? ` · ${c.arena}` : ""}</p>
@@ -67,9 +68,9 @@ export default async function ClubPage({ params }: { params: Promise<{ key: stri
         </div>
 
         <aside className="side">
-          <div className="card">
+          <div className="card glow">
             <h3 className="h3">EuroLeague titles</h3>
-            <div className="bignum">{cat?.titles.length ?? 0}</div>
+            <div className="bignum" data-count={cat?.titles.length ?? 0}>{cat?.titles.length ?? 0}</div>
             {cat?.titles.length ? <div className="cups">{cat.titles.map((y) => <span key={y} className="cup"><Cup />{y}</span>)}</div> : <p className="muted small">Still chasing a first European title.</p>}
             <p className="muted small">European Cup and EuroLeague, through 2025. <Link href="/history">Trophy cabinet →</Link></p>
           </div>

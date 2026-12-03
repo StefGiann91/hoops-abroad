@@ -28,8 +28,13 @@ export default function Nav({ user }: { user: { name: string; role: string } | n
   const on = (h: string) => (path === h || path.startsWith(h + "/") ? "page" : undefined);
   return (
     <header className="nav">
+      <div id="progress" aria-hidden="true" />
       <div className="wrap navrow">
         <Link className="logo" href="/"><Logo /><span>Hoops Abroad</span></Link>
+        <button className="search" type="button" onClick={() => dispatchEvent(new Event("open-search"))} aria-label="Search the site">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          <span>Search</span><kbd>⌘K</kbd>
+        </button>
         <button className="menu" type="button" aria-expanded={open} aria-controls="navlinks" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
         <nav id="navlinks" className={open ? "links open" : "links"} aria-label="Main">
           {LINKS.map(([h, l]) => <Link key={h} href={h} aria-current={on(h)}>{l}</Link>)}

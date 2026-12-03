@@ -24,7 +24,7 @@ export default async function Standings() {
                     <td className="n">{i + 1}</td>
                     <td><span className="cl"><Crest src={c?.crest} club={c?.catalog} name={s.name} size={24} />{c ? <Link href={`/clubs/${c.key}`}>{s.name}</Link> : s.name}</span></td>
                     <td className="n">{s.played}</td><td className="n">{s.won}</td><td className="n">{s.lost}</td>
-                    <td className="n">{(s.won / s.played).toFixed(3).replace(/^0/, "")}</td>
+                    <td className="n"><span className="pct"><span className="pbar" aria-hidden="true"><span style={{ ["--w" as string]: `${(s.won / s.played) * 100}%` }} /></span>{(s.won / s.played).toFixed(3).replace(/^0/, "")}</span></td>
                     <td className="n">{s.pf}</td><td className="n">{s.pa}</td><td className="n">{d > 0 ? `+${d}` : d}</td>
                   </tr>
                 );

@@ -27,8 +27,9 @@ export default function ClubBrowser({ clubs }: { clubs: ClubView[] }) {
       <div className="clubgrid">
         {list.map((c) => {
           const t = c.catalog?.titles.length ?? 0;
+          const col = c.catalog ? (c.catalog.colors[0] === "#ffffff" ? c.catalog.colors[1] : c.catalog.colors[0]) : "#ff6b1a";
           return (
-            <Link key={c.key} href={`/clubs/${c.key}`} className="card clubcard">
+            <Link key={c.key} href={`/clubs/${c.key}`} className="card clubcard glow tilt" style={{ ["--club" as string]: col }}>
               <Crest src={c.crest} club={c.catalog} name={c.name} size={52} />
               <div>
                 <h3>{c.name}</h3>
