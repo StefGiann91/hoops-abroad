@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoops Abroad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a fan site for American hoops fans, loud like a European arena on derby night
+   IDEA a match-night programme from a European club: bold condensed lettering, orange field, parquet
+   PICTURE a packed arena panorama: crowd, flare smoke, backboard, ball in flight over the parquet
+   COLOUR basketball orange field, near-black ink, maple parquet, flare red as the sharp accent
+   TYPE Barlow Condensed 800 display + Barlow text
+   LAYOUT title and promise across the orange band, arena panorama full width under it; phone: title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#151311,#f3eee8);--soft:light-dark(#5b544d,#b9b0a6);--or:#e8591a;--orink:#1a0d05;--maple:light-dark(#f4dcb2,#3a2a18);--red:light-dark(#c8102e,#ff5a6e);--line:light-dark(#e6ded4,#2d2924);--card:light-dark(#fbf7f2,#1c1916)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,48px)}
+h3{font-size:24px;font-weight:600}
+p{margin:.5em 0;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--soft);max-width:60ch}
+nav{position:sticky;top:0;z-index:5;background:var(--or);color:var(--orink);border-bottom:2px solid var(--orink)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
+.logo{font:800 26px/1 "Barlow Condensed",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav .links a{text-decoration:none;font-weight:600;padding:8px 0}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--or);color:var(--orink);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:28px}
+.hero h1{font-size:clamp(46px,7.4vw,92px)}
+.hero p{font-size:19px;margin:0 0 14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:600 16px Barlow,sans-serif;text-decoration:none;border:2px solid var(--orink);cursor:pointer}
+.btn.dark{background:var(--orink);color:#fff}
+.btn.ghost{background:transparent;color:var(--orink)}
+.btn:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.arena{position:relative;height:clamp(240px,34vw,420px);margin:0 calc(-1*max(5vw,16px))}
+.arena svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;margin-top:28px}
+.why div{border-top:3px solid var(--ink);padding-top:14px}
+.why b{font:800 26px/1.1 "Barlow Condensed",sans-serif;display:block;margin-bottom:6px}
+.maple{background:var(--maple)}
+.comp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:16px 18px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.rung .tag{grid-row:span 2;font:800 15px "Barlow Condensed",sans-serif;background:var(--ink);color:var(--bg);border-radius:6px;padding:6px 10px;align-self:start;white-space:nowrap}
+.rung.top .tag{background:var(--or);color:var(--orink)}
+.rung.new{border-style:dashed}
+.rung.new .tag{background:var(--red);color:#fff}
+.rung strong{font-size:18px}
+.rung span{color:var(--soft);font-size:16px}
+.clock{background:var(--bg);border-radius:12px;border:1px solid var(--line);padding:22px}
+.clock label{font-weight:600;display:block;margin-bottom:6px}
+select{font:16px Barlow,sans-serif;min-height:46px;padding:0 12px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);width:100%;max-width:320px}
+.times{list-style:none;padding:0;margin:18px 0 8px;display:grid;gap:0}
+.times li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.times .t{font:800 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.times .c{font-weight:600}
+.times .c small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.note{font-size:14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.club{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.club .city{color:var(--soft);font-size:15px}
+.club .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.club .tags span{font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--maple)}
+.sw{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid var(--ink)}
+.club h3{display:flex;align-items:center;gap:10px}
+.dark{background:#141210;color:#f3eee8}
+.dark .lede{color:#b9b0a6}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px;margin-top:24px}
+.stop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid #3a342e}
+.stop .from{font:800 15px "Barlow Condensed",sans-serif;background:var(--or);color:var(--orink);border-radius:6px;padding:5px 10px;align-self:start;white-space:nowrap}
+.stop b{font-size:19px}
+.stop p{margin:2px 0 0;color:#cfc6bb;font-size:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:20px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:800 18px "Barlow Condensed",sans-serif}
+td:first-child{font-weight:600}
+.signup{background:var(--or);color:var(--orink)}
+.signup .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+form{display:flex;flex-wrap:wrap;gap:10px}
+input[type=email]{flex:1 1 220px;font:16px Barlow,sans-serif;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--orink);background:#fff;color:#151311}
+#msg{flex-basis:100%;font-weight:600;margin:4px 0 0;min-height:1.5em}
+footer{background:#141210;color:#b9b0a6;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{color:#f3eee8}
+@media(max-width:820px){.hero .top,.comp,.signup .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .links{gap:2px 14px;font-size:15px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:600;color:var(--soft)}}
+@media(prefers-reduced-motion:no-preference){#ball{animation:arc 4.5s ease-in-out infinite}}
+@keyframes arc{0%{transform:translate(0,0)}50%{transform:translate(0,-10px)}100%{transform:translate(0,0)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="#1a0d05"/><path d="M1.5 13h23M13 1.5v23M5 4.5c4 4 4 13 0 17M21 4.5c-4 4-4 13 0 17" stroke="#e8591a" stroke-width="1.6" fill="none"/></svg>Hoops Abroad</a>
+  <div class="links"><a href="#start">Start here</a><a href="#watch">Watch</a><a href="#clubs">Pick a club</a><a href="#pipeline">Pipeline</a><a href="#rules">Rules</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <h1>Your guide to the best basketball you're not watching</h1>
+    <div>
+      <p>Hoops Abroad helps American fans follow European basketball: the leagues, the clubs, the derbies and the next stars, in plain NBA language.</p>
+      <div class="btns"><a class="btn dark" href="#start">Start here</a><a class="btn ghost" href="#signup">Get the weekly email</a></div>
+    </div>
+  </div>
+  <div class="arena" role="img" aria-label="Illustration of a packed European arena with flares in the stands, a backboard and a ball in flight">
+    <svg id="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMax slice"></svg>
+  </div>
+</div></header>
+
+<section class="band" id="why"><div class="wrap">
+  <h2>Why follow Europe?</h2>
+  <p class="lede">The NBA's best players increasingly grew up in these gyms. Here's what you get by following them now.</p>
+  <div class="why">
+    <div><b>See stars before the draft</b>Dončić, Jokić, Giannis and Wembanyama were all playing professionally in Europe before most NBA fans knew their names.</div>
+    <div><b>Every game matters</b>There's no tanking and no load management. Clubs fight for a top-six spot, a play-in place and the Final Four weekend.</div>
+    <div><b>Team basketball</b>Coaches run the show: lots of off-ball movement, physical defense, and set plays that NBA staffs now copy.</div>
+    <div><b>The loudest buildings in sports</b>Athens, Belgrade, Istanbul and Kaunas bring flares, chants and derbies that go back generations.</div>
+  </div>
+</div></section>
+
+<section class="band maple" id="start"><div class="wrap comp">
+  <div>
+    <h2>Start here: who plays where</h2>
+    <p class="lede">Most top European clubs play two seasons at once: their country's domestic league on weekends and a continental competition midweek.</p>
+    <div class="ladder" style="margin-top:22px">
+      <div class="rung top"><span class="tag">Top tier</span><strong>EuroLeague</strong><span>The continent's elite: about 20 clubs, one long regular season, then play-in, playoffs and a Final Four weekend in May. Think of it as the NBA of Europe.</span></div>
+      <div class="rung"><span class="tag">Second tier</span><strong>EuroCup</strong><span>The level below, run by the same organization. Its champion earns a EuroLeague spot.</span></div>
+      <div class="rung"><span class="tag">FIBA's cup</span><strong>Basketball Champions League</strong><span>A separate competition run by FIBA, with strong clubs from many smaller leagues.</span></div>
+      <div class="rung"><span class="tag">Weekends</span><strong>Domestic leagues</strong><span>Spain's ACB, Turkey's BSL, Greece's GBL, Italy's LBA, France's LNB, and the regional ABA League in the Balkans. There's promotion and relegation, so the bottom teams can drop a division.</span></div>
+      <div class="rung new"><span class="tag">Coming</span><strong>NBA Europe</strong><span>The NBA and FIBA are working on a new European league. We'll explain each step as it's announced.</span></div>
+    </div>
+  </div>
+  <div class="clock" id="watch">
+    <h3>When games tip off for you</h3>
+    <p class="note">EuroLeague games are played in the European evening, Tuesday to Friday. Pick your time zone to see typical tip-off times.</p>
+    <label for="tz">Your time zone</label>
+    <select id="tz">
+      <option value="America/New_York">Eastern (New York)</option>
+      <option value="America/Chicago">Central (Chicago)</option>
+      <option value="America/Denver">Mountain (Denver)</option>
+      <option value="America/Los_Angeles">Pacific (Los Angeles)</option>
+    </select>
+    <ul class="times" id="times"></ul>
+    <p class="note">These are typical local tip-off times; always check the official schedule. Games stream on the league's official pass, EuroLeague TV.</p>
+  </div>
+</div></section>
+
+<section class="band" id="clubs"><div class="wrap">
+  <h2>Pick a club to follow</h2>
+  <p class="lede">You don't need to pick a team to start watching, but it helps. Choose what you care about.</p>
+  <div class="chips" id="chips"></div>
+  <div class="clubs" id="clublist"></div>
+</div></section>
+
+<section class="band dark" id="pipeline"><div class="wrap">
+  <h2>They played in Europe first</h2>
+  <p class="lede">Before they were NBA stars, these players played in Europe.</p>
+  <div class="road" id="road"></div>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+  <h2>Same sport, different rules</h2>
+  <p class="lede">European games use FIBA rules. These are the differences you'll notice in your first game.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Rule</th><th>NBA</th><th>Europe (FIBA)</th><th>What you'll notice</th></tr></thead>
+    <tbody id="rulebody"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band signup" id="signup"><div class="wrap">
+  <div>
+    <h2>One email a week, before the games</h2>
+    <p>Which games to watch, one club to know, and one prospect to watch. The podcast comes next.</p>
+  </div>
+  <form id="form" novalidate>
+    <label for="email" style="position:absolute;left:-9999px">Email address</label>
+    <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <button class="btn dark" type="submit">Sign me up</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Hoops Abroad</b><br>European basketball for American fans. Not affiliated with the EuroLeague, FIBA or the NBA.</div>
+  <div><a href="#start">Start here</a> · <a href="#clubs">Clubs</a> · <a href="#pipeline">Pipeline</a> · <a href="#rules">Rules</a></div>
+</div></footer>
+
+<script>
+{
+const clubs=[
+ {n:"Real Madrid",c:"Madrid, Spain",col:"#ffffff",t:["Contender","History"],d:"The club with the most EuroLeague titles. Luka Dončić turned pro here as a teenager."},
+ {n:"FC Barcelona",c:"Barcelona, Spain",col:"#a50044",t:["History","Rivalry"],d:"Real Madrid's great rival, on the court too. Pau Gasol started his career here."},
+ {n:"Olympiacos",c:"Piraeus, Greece",col:"#d0102b",t:["Atmosphere","Rivalry","Contender"],d:"One half of Greece's biggest rivalry. Its arena is one of the loudest in Europe."},
+ {n:"Panathinaikos",c:"Athens, Greece",col:"#00843d",t:["Atmosphere","Rivalry","Contender"],d:"Greek basketball royalty and a regular title challenger. The Athens derby is worth a weeknight."},
+ {n:"Fenerbahçe",c:"Istanbul, Türkiye",col:"#f6e500",t:["Contender","Atmosphere"],d:"EuroLeague champion in 2017 and 2025. Big budget, big crowds, big expectations."},
+ {n:"Anadolu Efes",c:"Istanbul, Türkiye",col:"#0b3c8a",t:["Contender","Offense"],d:"Won back-to-back titles in 2021 and 2022 with some of the best guard play in Europe."},
+ {n:"Partizan",c:"Belgrade, Serbia",col:"#111111",t:["Atmosphere","Rivalry","Development"],d:"Known for its Grobari fans and a long record of developing young talent. Won the 1992 title."},
+ {n:"Crvena Zvezda",c:"Belgrade, Serbia",col:"#e2001a",t:["Atmosphere","Rivalry"],d:"Red Star. The Belgrade derby against Partizan is a must-see game."},
+ {n:"Žalgiris",c:"Kaunas, Lithuania",col:"#006a44",t:["Atmosphere","History"],d:"Basketball is close to a religion in Lithuania, and its home arena is regularly packed. Won the 1999 title."},
+ {n:"Maccabi Tel Aviv",c:"Tel Aviv, Israel",col:"#ffd200",t:["History"],d:"One of the most successful clubs in EuroLeague history, with several titles."},
+ {n:"AS Monaco",c:"Monaco",col:"#e30613",t:["Contender","Offense"],d:"A newer power that built a winner fast. A fun, fast team to watch."},
+ {n:"Virtus Bologna",c:"Bologna, Italy",col:"#1d1d1b",t:["History","Development"],d:"Manu Ginóbili won a EuroLeague title here before he joined the Spurs."},
+];
+const tags=["All","Contender","Atmosphere","Rivalry","History","Development","Offense"];
+let pick="All";
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const chipsEl=document.getElementById('chips'),listEl=document.getElementById('clublist');
+function renderClubs(){
+  chipsEl.innerHTML=tags.map(t=>`<button class="chip" type="button" data-t="${t}" aria-pressed="${t===pick}">${t}</button>`).join('');
+  listEl.innerHTML=clubs.filter(c=>pick==="All"||c.t.includes(pick)).map(c=>`<article class="club"><h3><span class="sw" style="background:${c.col}"></span>${esc(c.n)}</h3><div class="city">${esc(c.c)}</div><p>${esc(c.d)}</p><div class="tags">${c.t.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+}
+chipsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pick=b.dataset.t;try{localStorage.setItem('es-pick',pick)}catch(_){}renderClubs()});
+try{const p=localStorage.getItem('es-pick');if(p&&tags.includes(p))pick=p}catch(_){}
+renderClubs();
+
+const road=[
+ {p:"Luka Dončić",f:"Real Madrid",d:"Played in the EuroLeague at 16 and was its MVP and Final Four MVP at 19, the season before the NBA draft."},
+ {p:"Nikola Jokić",f:"Mega, Belgrade",d:"Developed in Serbia's ABA League. The 41st pick in 2014, later a multiple-time NBA MVP."},
+ {p:"Giannis Antetokounmpo",f:"Filathlitikos",d:"Played in Greece's second division in Athens before the Bucks took a chance on him."},
+ {p:"Victor Wembanyama",f:"Metropolitans 92",d:"Was MVP of France's top league before going first overall in 2023."},
+ {p:"Manu Ginóbili",f:"Virtus Bologna",d:"Won the EuroLeague title and Final Four MVP in 2001, then four rings with the Spurs."},
+ {p:"Pau Gasol",f:"FC Barcelona",d:"Barcelona's homegrown big man, later a two-time NBA champion with the Lakers."},
+];
+document.getElementById('road').innerHTML=road.map(r=>`<div class="stop"><span class="from">${esc(r.f)}</span><div><b>${esc(r.p)}</b><p>${esc(r.d)}</p></div></div>`).join('');
+
+const rules=[
+ ["Game length","48 min, four 12-min quarters","40 min, four 10-min quarters","Fewer possessions, so every one counts more."],
+ ["Fouls to foul out","6","5","Stars sit with foul trouble more often."],
+ ["Three-point line","23 ft 9 in (22 ft corner)","6.75 m, about 22 ft 2 in","A slightly shorter arc all the way around."],
+ ["Goaltending","Ball can't be touched on or above the rim","Ball can be touched once it has hit the rim","Big men can tip the ball out of the cylinder."],
+ ["Defensive three seconds","Yes","No","Teams can keep a big man parked in the paint."],
+ ["Court size","94 × 50 ft","28 × 15 m, about 92 × 49 ft","Slightly tighter spacing."],
+ ["Timeouts","Called by players or coaches","Called by coaches only","Players can't bail themselves out with a timeout."],
+];
+document.getElementById('rulebody').innerHTML=rules.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('');
+
+const tips=[
+ {c:"Madrid / Barcelona",z:"Europe/Madrid",h:20,m:45},
+ {c:"Belgrade",z:"Europe/Belgrade",h:20,m:30},
+ {c:"Athens / Piraeus",z:"Europe/Athens",h:21,m:15},
+ {c:"Istanbul",z:"Europe/Istanbul",h:20,m:45},
+ {c:"Kaunas",z:"Europe/Vilnius",h:20,m:0},
+];
+function zoneOffset(z,ms){const p={};for(const x of new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(ms)))p[x.type]=x.value;return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-ms}
+function instant(z,h,m){const n=new Date();const w=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),h,m);const g=w-zoneOffset(z,w);return w-zoneOffset(z,g)}
+const tzEl=document.getElementById('tz'),timesEl=document.getElementById('times');
+function renderTimes(){
+  const u=tzEl.value;
+  timesEl.innerHTML=tips.map(t=>{const ms=instant(t.z,t.h,t.m);const f=new Intl.DateTimeFormat('en-US',{timeZone:u,hour:'numeric',minute:'2-digit'}).format(ms);const loc=`${t.h}:${String(t.m).padStart(2,'0')} local`;return `<li><span class="c">${t.c}<small>${loc}</small></span><span class="t">${f}</span></li>`}).join('');
+}
+tzEl.addEventListener('change',()=>{try{localStorage.setItem('es-tz',tzEl.value)}catch(_){}renderTimes()});
+try{const s=localStorage.getItem('es-tz');if(s&&[...tzEl.options].some(o=>o.value===s))tzEl.value=s;else{const g=Intl.DateTimeFormat().resolvedOptions().timeZone;if([...tzEl.options].some(o=>o.value===g))tzEl.value=g}}catch(_){}
+renderTimes();
+
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('email').value.trim();const msg=document.getElementById('msg');msg.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?"Thanks! Sign-up isn't connected yet in this preview, so nothing was saved.":"Please enter a valid email address."});
+
+/* arena scene */
+const s=document.getElementById('scene');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let crowd='';
+for(let row=0;row<9;row++){const y=40+row*30,r=9+row*.9,step=r*2.3;for(let x=-10;x<1220;x+=step){const tone=['#2a1a10','#3a2416','#1d120b','#4a2c18'][Math.floor(rnd()*4)];const jx=x+rnd()*6;crowd+=`<circle cx="${jx.toFixed(1)}" cy="${(y+rnd()*5).toFixed(1)}" r="${r.toFixed(1)}" fill="${tone}"/><rect x="${(jx-r*1.1).toFixed(1)}" y="${(y+r*.8).toFixed(1)}" width="${(r*2.2).toFixed(1)}" height="${(r*2).toFixed(1)}" rx="${r.toFixed(1)}" fill="${tone}"/>`}}
+let scarves='';for(let i=0;i<28;i++){const x=rnd()*1200,y=60+rnd()*200;scarves+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="34" height="7" rx="2" fill="${rnd()>.5?'#c8102e':'#f3eee8'}" transform="rotate(${(rnd()*30-15).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`}
+let flares='';[[180,200],[420,150],[760,190],[1010,160]].forEach(([x,y])=>{flares+=`<ellipse cx="${x}" cy="${y-70}" rx="120" ry="80" fill="url(#smoke)"/><circle cx="${x}" cy="${y}" r="26" fill="url(#glow)"/><circle cx="${x}" cy="${y}" r="7" fill="#fff3c4"/>`});
+let boards='';for(let x=0;x<1200;x+=60)boards+=`<rect x="${x}" y="330" width="58" height="90" fill="${(x/60)%2?'#d9a464':'#e3b376'}"/>`;
+s.innerHTML=`<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a06"/><stop offset="1" stop-color="#3b1f10"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffcf6b"/><stop offset=".4" stop-color="#ff5a1f" stop-opacity=".9"/><stop offset="1" stop-color="#ff3b1f" stop-opacity="0"/></radialGradient>
+<radialGradient id="smoke"><stop offset="0" stop-color="#ff5a2a" stop-opacity=".55"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></radialGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c383"/><stop offset="1" stop-color="#c98a45"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".15"/></linearGradient>
+<radialGradient id="ballg" cx=".35" cy=".35"><stop offset="0" stop-color="#ff9a52"/><stop offset="1" stop-color="#c2410c"/></radialGradient>
+</defs>
+<rect width="1200" height="420" fill="url(#sky)"/>
+<path d="M0 0H1200V30C900 10 300 10 0 30Z" fill="#000" opacity=".5"/>
+${crowd}${flares}${scarves}
+<rect x="0" y="300" width="1200" height="30" fill="#e8591a"/>
+<rect x="0" y="300" width="1200" height="4" fill="#ffffff" opacity=".35"/>
+${boards}
+<rect x="0" y="330" width="1200" height="90" fill="url(#floor)" opacity=".55"/>
+<path d="M0 372H1200" stroke="#fff" stroke-width="3" opacity=".8"/>
+<path d="M780 420A260 60 0 0 1 1200 360" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+<ellipse cx="1000" cy="412" rx="150" ry="10" fill="#000" opacity=".22"/>
+<rect x="1060" y="190" width="18" height="222" fill="#1b1b1b"/><rect x="1060" y="190" width="5" height="222" fill="#555"/>
+<rect x="1030" y="395" width="80" height="20" rx="4" fill="#1b1b1b"/>
+<rect x="905" y="80" width="190" height="120" rx="4" fill="url(#glass)" stroke="#fff" stroke-width="5"/>
+<rect x="965" y="130" width="70" height="52" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M1060 140H1080" stroke="#1b1b1b" stroke-width="8"/>
+<ellipse cx="1000" cy="186" rx="38" ry="7" fill="none" stroke="#e8591a" stroke-width="6"/>
+<path d="M964 188L976 236M984 190L988 238M1000 192V240M1016 190L1012 238M1036 188L1024 236M970 212H1030M976 236H1024" stroke="#fff" stroke-width="2.4" fill="none" opacity=".9"/>
+<path d="M120 300Q520 -60 990 150" stroke="#fff" stroke-width="2" stroke-dasharray="4 10" fill="none" opacity=".45"/>
+<g id="ball"><circle cx="760" cy="58" r="26" fill="url(#ballg)"/><path d="M734 58H786M760 32V84M742 40c10 10 10 26 0 36M778 40c-10 10-10 26 0 36" stroke="#3a1606" stroke-width="2.2" fill="none"/></g>`;
+}
+</script>
+</body>
+</html>
