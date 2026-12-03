@@ -1,10 +1,20 @@
 services:
   - type: web
     name: hoops-abroad
-    runtime: static
-    staticPublishPath: .
-    buildCommand: ""
-    headers:
-      - path: /*
-        name: X-Frame-Options
-        value: SAMEORIGIN
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: DATA_PROVIDER
+        value: sample
+      - key: APISPORTS_KEY
+        sync: false
+      - key: APISPORTS_LEAGUE
+        value: "120"
