@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CLUBS, TAGS, type Tag } from "@/lib/clubs";
+import { TAGS, type Tag } from "@/lib/clubs";
+import type { ClubView } from "@/lib/league";
 import Crest from "./Crest";
 
-export default function ClubBrowser() {
+export default function ClubBrowser({ clubs }: { clubs: ClubView[] }) {
   const [pick, setPick] = useState<Tag | "All">("All");
   const [q, setQ] = useState("");
   useEffect(() => {
@@ -12,27 +13,32 @@ export default function ClubBrowser() {
   }, []);
   const choose = (t: Tag | "All") => { setPick(t); try { localStorage.setItem("ha-tag", t); } catch {} };
   const s = q.trim().toLowerCase();
-  const list = CLUBS.filter((c) => (pick === "All" || c.tags.includes(pick)) && (!s || `${c.name} ${c.city} ${c.country}`.toLowerCase().includes(s)));
+  const list = clubs.filter((c) => (pick === "All" || c.catalog?.tags.includes(pick)) && (!s || `${c.name} ${c.city} ${c.country}`.toLowerCase().includes(s)));
   return (
     <>
       <div className="filters">
-        <div className="chips" role="group" aria-label="Filter by what you care about">
+        <div className="chips" role="group" aria-label="Filter clubs">
           {(["All", ...TAGS] as const).map((t) => <button key={t} type="button" className="chip" aria-pressed={pick === t} onClick={() => choose(t)}>{t}</button>)}
         </div>
-        <label className="skip" htmlFor="cq">Search clubs</label>
-        <input id="cq" className="search" type="search" placeholder="Search by club, city or country" value={q} onChange={(e) => setQ(e.target.value)} />
+        <label className="sr" htmlFor="cq">Search clubs</label>
+        <input id="cq" type="search" placeholder="Search club, city or country" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
-      <p className="count">{list.length} {list.length === 1 ? "club" : "clubs"}</p>
-      <div className="clubs">
-        {list.map((c) => (
-          <Link key={c.slug} href={`/clubs/${c.slug}`} className="club">
-            <h3><Crest club={c} size={34} />{c.name}</h3>
-            <div className="city">{c.city}, {c.country}{c.titles.length ? ` · ${c.titles.length} EuroLeague ${c.titles.length === 1 ? "title" : "titles"}` : ""}</div>
-            <p>{c.blurb}</p>
-            <div className="tags">{c.tags.map((t) => <span key={t}>{t}</span>)}</div>
-          </Link>
-        ))}
-        {list.length === 0 && <p>No clubs match. <button type="button" className="chip" onClick={() => { setQ(""); choose("All"); }}>Show all clubs</button></p>}
+      <p className="muted small">{list.length} {list.length === 1 ? "club" : "clubs"}</p>
+      <div className="clubgrid">
+        {list.map((c) => {
+          const t = c.catalog?.titles.length ?? 0;
+          return (
+            <Link key={c.key} href={`/clubs/${c.key}`} className="card clubcard">
+              <Crest src={c.crest} club={c.catalog} name={c.name} size={52} />
+              <div>
+                <h3>{c.name}</h3>
+                <p className="muted small">{[c.city, c.country].filter(Boolean).join(", ")}</p>
+                <p className="small">{t ? <><span className="accent">{t}×</span> EuroLeague champion</> : "Chasing a first EuroLeague title"}</p>
+              </div>
+            </Link>
+          );
+        })}
+        {list.length === 0 && <p>No clubs match. <button type="button" className="chip" onClick={() => { setQ(""); choose("All"); }}>Show all</button></p>}
       </div>
     </>
   );

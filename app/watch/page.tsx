@@ -7,8 +7,8 @@ export const metadata: Metadata = { title: "How to watch", description: "When Eu
 export default function Watch() {
   return (
     <>
-      <header className="band pagehead"><div className="wrap"><h1>How to watch from the US</h1><p>Most EuroLeague games tip off around lunchtime on the East Coast and mid-morning out West, Tuesday to Friday.</p></div></header>
-      <section className="band maple"><div className="wrap split">
+      <header className="pagehead"><div className="wrap"><h1>How to watch from the US</h1><p>Most EuroLeague games tip off around lunchtime on the East Coast and mid-morning out West, Tuesday to Friday.</p></div></header>
+      <section className="band alt"><div className="wrap split">
         <TimeConverter />
         <div>
           <h2>Where to stream</h2>

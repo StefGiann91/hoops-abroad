@@ -1,23 +1,25 @@
 import Link from "next/link";
+import NewsletterForm from "./NewsletterForm";
 
 export default function Footer() {
   return (
-    <footer className="band">
-      <div className="wrap">
+    <footer className="foot">
+      <div className="wrap footgrid">
         <div>
-          <b>Hoops Abroad</b>
-          European basketball for American fans, at hoopsabroad.com. The podcast is on the way.
-          <p className="note" style={{ color: "#b9b0a6" }}>An independent fan site. Not affiliated with the EuroLeague, FIBA, the NBA or any club. Club badges on this site are our own drawings in club colours.</p>
+          <h2 className="h3">The weekly email</h2>
+          <p className="muted">Every round&apos;s results, one club to know and one prospect to watch. Free.</p>
+          <NewsletterForm source="footer" />
         </div>
         <div>
-          <b>Follow the game</b>
-          <ul><li><Link href="/scores">Scores</Link></li><li><Link href="/standings">Standings</Link></li><li><Link href="/clubs">Clubs</Link></li><li><Link href="/history">History and trophies</Link></li></ul>
+          <b>Follow</b>
+          <ul><li><Link href="/updates">Weekly updates</Link></li><li><Link href="/scores">Results</Link></li><li><Link href="/standings">Standings</Link></li><li><Link href="/clubs">Clubs</Link></li></ul>
         </div>
         <div>
-          <b>New here?</b>
-          <ul><li><Link href="/start-here">Start here</Link></li><li><Link href="/watch">How to watch</Link></li><li><Link href="/rules">Rules</Link></li><li><Link href="/pipeline">Europe to the NBA</Link></li><li><Link href="/about">About</Link></li></ul>
+          <b>Learn</b>
+          <ul><li><Link href="/start-here">Guide</Link></li><li><Link href="/watch">How to watch</Link></li><li><Link href="/rules">Rules</Link></li><li><Link href="/pipeline">Europe to the NBA</Link></li><li><Link href="/history">History</Link></li><li><Link href="/about">About</Link></li></ul>
         </div>
       </div>
+      <div className="wrap fine">© {new Date().getFullYear()} Hoops Abroad · hoopsabroad.com · An independent fan site, not affiliated with the EuroLeague, FIBA, the NBA or any club. Club names and crests belong to their owners.</div>
     </footer>
   );
 }

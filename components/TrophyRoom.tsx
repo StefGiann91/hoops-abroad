@@ -13,7 +13,7 @@ export default function TrophyRoom() {
   return (
     <div className="trophy">
       <div>
-        <h2>The trophy cabinet</h2>
+        <h2 className="h2">The trophy cabinet</h2>
         <p className="lede">EuroLeague and European Cup titles for the clubs we cover, through 2025. Pick a club to light up its years.</p>
         <div className="bars">
           {winners.map((c) => (

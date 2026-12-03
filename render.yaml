@@ -1,20 +1,28 @@
+# Render Blueprint: the website (Node web service) and its Postgres database.
 services:
   - type: web
-    name: hoops-abroad
+    name: hoops-abroad-web
     runtime: node
-    plan: free
+    plan: starter
     branch: main
     buildCommand: npm ci && npm run build
     startCommand: npm start
-    healthCheckPath: /
+    healthCheckPath: /about
     envVars:
       - key: NODE_VERSION
         value: "22"
       - key: NEXT_TELEMETRY_DISABLED
         value: "1"
-      - key: DATA_PROVIDER
-        value: sample
-      - key: APISPORTS_KEY
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hoops-abroad-db
+          property: connectionString
+      # Comma-separated emails that become admins when they sign up. Set in the Render dashboard.
+      - key: ADMIN_EMAILS
         sync: false
-      - key: APISPORTS_LEAGUE
-        value: "120"
+
+databases:
+  - name: hoops-abroad-db
+    plan: basic-256mb
+    databaseName: hoops
+    user: hoops

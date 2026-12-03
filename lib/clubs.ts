@@ -6,6 +6,9 @@ export type Tag = "Contender" | "Atmosphere" | "Rivalry" | "History" | "Developm
 
 export type Club = {
   slug: string;
+  lat: number;
+  lon: number;
+  elCode: string; // the club's code in EuroLeague data feeds, when known
   name: string;
   short: string; // three-letter code for badges and scoreboards
   city: string;
@@ -23,7 +26,7 @@ export type Club = {
 
 export const CLUBS: Club[] = [
   {
-    slug: "real-madrid", name: "Real Madrid", short: "RMB", city: "Madrid", country: "Spain", league: "Liga ACB",
+    slug: "real-madrid", lat: 40.4168, lon: -3.7038, elCode: "MAD", name: "Real Madrid", short: "RMB", city: "Madrid", country: "Spain", league: "Liga ACB",
     colors: ["#ffffff", "#5b2a86"], tags: ["Contender", "History", "Rivalry", "Development"],
     blurb: "The most decorated club in European basketball, and Luka Dončić's first professional home.",
     story: [
@@ -35,7 +38,7 @@ export const CLUBS: Club[] = [
     aliases: ["real madrid", "real madrid baloncesto"],
   },
   {
-    slug: "barcelona", name: "FC Barcelona", short: "BAR", city: "Barcelona", country: "Spain", league: "Liga ACB",
+    slug: "barcelona", lat: 41.3874, lon: 2.1686, elCode: "BAR", name: "FC Barcelona", short: "BAR", city: "Barcelona", country: "Spain", league: "Liga ACB",
     colors: ["#a50044", "#004d98"], tags: ["History", "Rivalry", "Development"],
     blurb: "Real Madrid's great rival on the court as well as the pitch, and Pau Gasol's first club.",
     story: [
@@ -47,7 +50,7 @@ export const CLUBS: Club[] = [
     aliases: ["barcelona", "fc barcelona", "barca", "barça"],
   },
   {
-    slug: "baskonia", name: "Baskonia", short: "BKN", city: "Vitoria-Gasteiz", country: "Spain", league: "Liga ACB",
+    slug: "baskonia", lat: 42.8467, lon: -2.6716, elCode: "BAS", name: "Baskonia", short: "BKN", city: "Vitoria-Gasteiz", country: "Spain", league: "Liga ACB",
     colors: ["#1b3c8c", "#c8102e"], tags: ["Development", "Atmosphere"],
     blurb: "A small Basque city with a big basketball habit, known for finding talent before anyone else.",
     story: [
@@ -58,7 +61,7 @@ export const CLUBS: Club[] = [
     aliases: ["baskonia", "saski baskonia", "cazoo baskonia", "kosner baskonia", "baskonia vitoria-gasteiz"],
   },
   {
-    slug: "valencia", name: "Valencia Basket", short: "VAL", city: "Valencia", country: "Spain", league: "Liga ACB",
+    slug: "valencia", lat: 39.4699, lon: -0.3763, elCode: "PAM", name: "Valencia Basket", short: "VAL", city: "Valencia", country: "Spain", league: "Liga ACB",
     colors: ["#f47b20", "#111111"], tags: ["Offense"],
     blurb: "Spain's third force, with a new arena and a fan base that keeps growing.",
     story: ["Valencia has won Spanish and EuroCup titles and returned to the EuroLeague as a regular. A good team to follow if you like an underdog with money behind it."],
@@ -66,7 +69,7 @@ export const CLUBS: Club[] = [
     aliases: ["valencia", "valencia basket"],
   },
   {
-    slug: "olympiacos", name: "Olympiacos", short: "OLY", city: "Piraeus", country: "Greece", league: "Greek Basket League",
+    slug: "olympiacos", lat: 37.942, lon: 23.6465, elCode: "OLY", name: "Olympiacos", short: "OLY", city: "Piraeus", country: "Greece", league: "Greek Basket League",
     colors: ["#d0102b", "#ffffff"], tags: ["Contender", "Atmosphere", "Rivalry"],
     blurb: "One half of Greece's biggest rivalry, playing in one of the loudest arenas in Europe.",
     story: [
@@ -78,7 +81,7 @@ export const CLUBS: Club[] = [
     aliases: ["olympiacos", "olympiakos", "olympiacos piraeus", "olympiacos b.c."],
   },
   {
-    slug: "panathinaikos", name: "Panathinaikos", short: "PAO", city: "Athens", country: "Greece", league: "Greek Basket League",
+    slug: "panathinaikos", lat: 37.9838, lon: 23.7275, elCode: "PAN", name: "Panathinaikos", short: "PAO", city: "Athens", country: "Greece", league: "Greek Basket League",
     colors: ["#00843d", "#ffffff"], tags: ["Contender", "Atmosphere", "Rivalry", "History"],
     blurb: "Greek basketball royalty and a regular title challenger. The Athens derby is worth a weeknight.",
     story: [
@@ -90,7 +93,7 @@ export const CLUBS: Club[] = [
     aliases: ["panathinaikos", "panathinaikos athens", "panathinaikos aktor athens"],
   },
   {
-    slug: "fenerbahce", name: "Fenerbahçe", short: "FEN", city: "Istanbul", country: "Türkiye", league: "Basketbol Süper Ligi",
+    slug: "fenerbahce", lat: 40.99, lon: 29.03, elCode: "ULK", name: "Fenerbahçe", short: "FEN", city: "Istanbul", country: "Türkiye", league: "Basketbol Süper Ligi",
     colors: ["#f6e500", "#0b2265"], tags: ["Contender", "Atmosphere", "Rivalry"],
     blurb: "Champions in 2017 and 2025. Big budget, big crowds, big expectations.",
     story: [
@@ -102,7 +105,7 @@ export const CLUBS: Club[] = [
     aliases: ["fenerbahce", "fenerbahçe", "fenerbahce beko", "fenerbahçe beko istanbul"],
   },
   {
-    slug: "anadolu-efes", name: "Anadolu Efes", short: "EFS", city: "Istanbul", country: "Türkiye", league: "Basketbol Süper Ligi",
+    slug: "anadolu-efes", lat: 41.06, lon: 28.99, elCode: "IST", name: "Anadolu Efes", short: "EFS", city: "Istanbul", country: "Türkiye", league: "Basketbol Süper Ligi",
     colors: ["#0b3c8a", "#ffffff"], tags: ["Contender", "Offense", "Rivalry"],
     blurb: "Back-to-back champions in 2021 and 2022, with some of the best guard play in Europe.",
     story: ["Efes built its title teams around a backcourt that scored at will. Watch it for pick-and-roll basketball at its sharpest."],
@@ -111,7 +114,7 @@ export const CLUBS: Club[] = [
     aliases: ["anadolu efes", "efes", "anadolu efes istanbul"],
   },
   {
-    slug: "partizan", name: "Partizan", short: "PAR", city: "Belgrade", country: "Serbia", league: "ABA League",
+    slug: "partizan", lat: 44.7866, lon: 20.4489, elCode: "PAR", name: "Partizan", short: "PAR", city: "Belgrade", country: "Serbia", league: "ABA League",
     colors: ["#111111", "#ffffff"], tags: ["Atmosphere", "Rivalry", "Development", "History"],
     blurb: "Famous for its Grobari fans and for developing young players. Won the 1992 title.",
     story: [
@@ -123,7 +126,7 @@ export const CLUBS: Club[] = [
     aliases: ["partizan", "partizan belgrade", "partizan mozzart bet belgrade", "kk partizan"],
   },
   {
-    slug: "crvena-zvezda", name: "Crvena Zvezda", short: "CZV", city: "Belgrade", country: "Serbia", league: "ABA League",
+    slug: "crvena-zvezda", lat: 44.81, lon: 20.46, elCode: "RED", name: "Crvena Zvezda", short: "CZV", city: "Belgrade", country: "Serbia", league: "ABA League",
     colors: ["#e2001a", "#ffffff"], tags: ["Atmosphere", "Rivalry"],
     blurb: "Red Star. Partizan's rival, with one of the most intense home crowds in Europe.",
     story: ["Crvena Zvezda dominates the regional ABA League more often than not. In the EuroLeague its crowd is its best player."],
@@ -131,7 +134,7 @@ export const CLUBS: Club[] = [
     aliases: ["crvena zvezda", "red star", "crvena zvezda meridianbet belgrade", "kk crvena zvezda"],
   },
   {
-    slug: "zalgiris", name: "Žalgiris", short: "ZAL", city: "Kaunas", country: "Lithuania", league: "LKL",
+    slug: "zalgiris", lat: 54.8985, lon: 23.9036, elCode: "ZAL", name: "Žalgiris", short: "ZAL", city: "Kaunas", country: "Lithuania", league: "LKL",
     colors: ["#006a44", "#ffffff"], tags: ["Atmosphere", "History"],
     blurb: "Basketball is close to a religion in Lithuania, and Žalgiris home games are packed. Won the 1999 title.",
     story: [
@@ -142,7 +145,7 @@ export const CLUBS: Club[] = [
     aliases: ["zalgiris", "žalgiris", "zalgiris kaunas", "žalgiris kaunas"],
   },
   {
-    slug: "maccabi-tel-aviv", name: "Maccabi Tel Aviv", short: "MTA", city: "Tel Aviv", country: "Israel", league: "Israeli Premier League",
+    slug: "maccabi-tel-aviv", lat: 32.0853, lon: 34.7818, elCode: "TEL", name: "Maccabi Tel Aviv", short: "MTA", city: "Tel Aviv", country: "Israel", league: "Israeli Premier League",
     colors: ["#ffd200", "#0033a0"], tags: ["History", "Rivalry"],
     blurb: "One of the most successful clubs in EuroLeague history, with six titles.",
     story: ["Maccabi's 1977 title made it a national symbol in Israel. It won again in 2004, 2005 and 2014."],
@@ -151,7 +154,7 @@ export const CLUBS: Club[] = [
     aliases: ["maccabi tel aviv", "maccabi playtika tel aviv", "maccabi rapyd tel aviv"],
   },
   {
-    slug: "hapoel-tel-aviv", name: "Hapoel Tel Aviv", short: "HTA", city: "Tel Aviv", country: "Israel", league: "Israeli Premier League",
+    slug: "hapoel-tel-aviv", lat: 32.06, lon: 34.79, elCode: "HTA", name: "Hapoel Tel Aviv", short: "HTA", city: "Tel Aviv", country: "Israel", league: "Israeli Premier League",
     colors: ["#d71920", "#ffffff"], tags: ["New money", "Rivalry"],
     blurb: "Maccabi's crosstown rival, newly back among Europe's elite.",
     story: ["Hapoel arrived in the EuroLeague after winning the EuroCup in 2025, backed by heavy investment."],
@@ -159,7 +162,7 @@ export const CLUBS: Club[] = [
     aliases: ["hapoel tel aviv", "hapoel ibi tel aviv"],
   },
   {
-    slug: "monaco", name: "AS Monaco", short: "MON", city: "Monaco", country: "Monaco", league: "LNB Élite (France)",
+    slug: "monaco", lat: 43.7384, lon: 7.4246, elCode: "MCO", name: "AS Monaco", short: "MON", city: "Monaco", country: "Monaco", league: "LNB Élite (France)",
     colors: ["#e30613", "#ffffff"], tags: ["Contender", "Offense", "New money"],
     blurb: "A newer power that built a winner fast. A fun, fast team to watch.",
     story: ["Monaco climbed from France's lower divisions to EuroLeague Final Fours in about a decade."],
@@ -167,7 +170,7 @@ export const CLUBS: Club[] = [
     aliases: ["monaco", "as monaco", "as monaco basket"],
   },
   {
-    slug: "paris", name: "Paris Basketball", short: "PRS", city: "Paris", country: "France", league: "LNB Élite",
+    slug: "paris", lat: 48.8566, lon: 2.3522, elCode: "PRS", name: "Paris Basketball", short: "PRS", city: "Paris", country: "France", league: "LNB Élite",
     colors: ["#111111", "#e6007e"], tags: ["Offense", "New money"],
     blurb: "A young club with an American-style, up-tempo game.",
     story: ["Founded in 2018, Paris won the EuroCup in 2024 and plays one of the fastest styles in Europe."],
@@ -175,7 +178,7 @@ export const CLUBS: Club[] = [
     aliases: ["paris", "paris basketball"],
   },
   {
-    slug: "asvel", name: "LDLC ASVEL", short: "ASV", city: "Lyon-Villeurbanne", country: "France", league: "LNB Élite",
+    slug: "asvel", lat: 45.7719, lon: 4.8902, elCode: "ASV", name: "LDLC ASVEL", short: "ASV", city: "Lyon-Villeurbanne", country: "France", league: "LNB Élite",
     colors: ["#00843d", "#ffffff"], tags: ["Development", "History"],
     blurb: "France's most successful domestic club, owned by Tony Parker.",
     story: ["ASVEL has won more French titles than anyone and has a strong record of developing young French players."],
@@ -183,7 +186,7 @@ export const CLUBS: Club[] = [
     aliases: ["asvel", "ldlc asvel", "ldlc asvel villeurbanne", "asvel villeurbanne"],
   },
   {
-    slug: "virtus-bologna", name: "Virtus Bologna", short: "VIR", city: "Bologna", country: "Italy", league: "Serie A (LBA)",
+    slug: "virtus-bologna", lat: 44.4949, lon: 11.3426, elCode: "VIR", name: "Virtus Bologna", short: "VIR", city: "Bologna", country: "Italy", league: "Serie A (LBA)",
     colors: ["#111111", "#ffffff"], tags: ["History", "Rivalry"],
     blurb: "Manu Ginóbili won a EuroLeague title here before he joined the Spurs.",
     story: ["Bologna calls itself 'Basket City'. Virtus won the EuroLeague in 1998 and 2001, the second with Ginóbili as Final Four MVP."],
@@ -191,7 +194,7 @@ export const CLUBS: Club[] = [
     aliases: ["virtus bologna", "virtus segafredo bologna", "virtus olidata bologna"],
   },
   {
-    slug: "olimpia-milano", name: "Olimpia Milano", short: "MIL", city: "Milan", country: "Italy", league: "Serie A (LBA)",
+    slug: "olimpia-milano", lat: 45.4642, lon: 9.19, elCode: "MIL", name: "Olimpia Milano", short: "MIL", city: "Milan", country: "Italy", league: "Serie A (LBA)",
     colors: ["#c8102e", "#ffffff"], tags: ["History"],
     blurb: "Italy's most decorated club, three times champion of Europe.",
     story: ["Milano won Europe in 1966 and back-to-back in 1987 and 1988. It remains Italy's biggest budget."],
@@ -199,7 +202,7 @@ export const CLUBS: Club[] = [
     aliases: ["olimpia milano", "ea7 emporio armani milan", "armani milano", "ax armani exchange milan"],
   },
   {
-    slug: "bayern", name: "Bayern Munich", short: "BAY", city: "Munich", country: "Germany", league: "Basketball Bundesliga",
+    slug: "bayern", lat: 48.1351, lon: 11.582, elCode: "MUN", name: "Bayern Munich", short: "BAY", city: "Munich", country: "Germany", league: "Basketball Bundesliga",
     colors: ["#dc052d", "#0066b2"], tags: ["New money"],
     blurb: "Germany's football giant has built a serious basketball program too.",
     story: ["Bayern has turned its basketball team into Germany's top club, with a new arena to match."],
@@ -207,7 +210,7 @@ export const CLUBS: Club[] = [
     aliases: ["bayern", "bayern munich", "fc bayern munich", "fc bayern münchen"],
   },
   {
-    slug: "dubai", name: "Dubai Basketball", short: "DUB", city: "Dubai", country: "UAE", league: "ABA League",
+    slug: "dubai", lat: 25.2048, lon: 55.2708, elCode: "DUB", name: "Dubai Basketball", short: "DUB", city: "Dubai", country: "UAE", league: "ABA League",
     colors: ["#1d1d1b", "#c9a227"], tags: ["New money"],
     blurb: "The EuroLeague's newest frontier, outside Europe.",
     story: ["Founded in 2023, Dubai plays in the Balkan ABA League and joined the EuroLeague in 2025."],

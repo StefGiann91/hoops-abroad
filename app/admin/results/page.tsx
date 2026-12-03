@@ -1,0 +1,26 @@
+import { ResultsForm } from "../Forms";
+import { deleteResult } from "../actions";
+import { q } from "@/lib/db";
+
+export default async function AdminResults() {
+  const rows = await q<{ id: number; played_on: string; round: string; stage: string; home_name: string; away_name: string; home_score: number | null; away_score: number | null }>(
+    "select id, to_char(played_on, 'YYYY-MM-DD') as played_on, round, stage, home_name, away_name, home_score, away_score from results order by played_on desc, id desc limit 80");
+  const d = new Date();
+  const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return (
+    <>
+      <h1 className="h2" style={{ marginBottom: 20 }}>Results</h1>
+      <ResultsForm today={today} />
+      <h2 className="h3" style={{ margin: "28px 0 10px" }}>Latest games</h2>
+      {rows.length ? (
+        <div className="scroll"><table className="table">
+          <thead><tr><th>Date</th><th>Round</th><th>Home</th><th className="n">Score</th><th>Away</th><th /></tr></thead>
+          <tbody>{rows.map((r) => (
+            <tr key={r.id}><td className="muted">{r.played_on}</td><td>{r.round}</td><td>{r.home_name}</td><td className="n">{r.home_score ?? "–"} : {r.away_score ?? "–"}</td><td>{r.away_name}</td>
+              <td><form action={deleteResult}><input type="hidden" name="id" value={r.id} /><button className="btn danger small" aria-label={`Delete ${r.home_name} against ${r.away_name}`}>Delete</button></form></td></tr>
+          ))}</tbody>
+        </table></div>
+      ) : <p className="muted">No games yet.</p>}
+    </>
+  );
+}

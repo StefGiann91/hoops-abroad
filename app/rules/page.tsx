@@ -16,9 +16,9 @@ const RULES = [
 export default function Rules() {
   return (
     <>
-      <header className="band pagehead"><div className="wrap"><h1>Same sport, different rules</h1><p>European games use FIBA rules. These are the differences you&apos;ll notice in your first game.</p></div></header>
+      <header className="pagehead"><div className="wrap"><h1>Same sport, different rules</h1><p>European games use FIBA rules. These are the differences you&apos;ll notice in your first game.</p></div></header>
       <section className="band"><div className="wrap">
-        <div className="scroll"><table className="stack">
+        <div className="scroll"><table className="table stack">
           <thead><tr><th>Rule</th><th>NBA</th><th>Europe (FIBA)</th><th>What you&apos;ll notice</th></tr></thead>
           <tbody>{RULES.map((r) => <tr key={r[0]}>{r.map((x, i) => <td key={i} data-l={["Rule", "NBA", "Europe (FIBA)", "What you'll notice"][i]}>{x}</td>)}</tr>)}</tbody>
         </table></div>

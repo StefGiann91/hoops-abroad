@@ -17,8 +17,8 @@ const GLOSSARY: [string, string][] = [
 export default function StartHere() {
   return (
     <>
-      <header className="band pagehead"><div className="wrap"><h1>Start here: how European basketball works</h1><p>Most top European clubs play two seasons at once: their country&apos;s league on weekends and a continental competition midweek. Here&apos;s the map.</p></div></header>
-      <section className="band maple"><div className="wrap split">
+      <header className="pagehead"><div className="wrap"><h1>Start here: how European basketball works</h1><p>Most top European clubs play two seasons at once: their country&apos;s league on weekends and a continental competition midweek. Here&apos;s the map.</p></div></header>
+      <section className="band alt"><div className="wrap split">
         <div>
           <h2>Who plays where</h2>
           <div className="ladder">
@@ -37,16 +37,16 @@ export default function StartHere() {
             <div className="rs"><b>Feb</b>Regular season</div><div className="rs"><b>Mar</b>Regular season</div><div className="po"><b>Apr</b>Play-in, playoffs</div><div className="ff"><b>May</b>Final Four</div>
           </div>
           <p style={{ marginTop: 18 }}>The top six go straight to best-of-five playoff series. Seventh to tenth go through the play-in. The four series winners meet at the Final Four.</p>
-          <div className="btns"><Link className="btn ink" href="/standings">See the standings</Link></div>
+          <div className="btns"><Link className="btn" href="/standings">See the standings</Link></div>
         </div>
       </div></section>
       <section className="band"><div className="wrap">
         <h2>Words you&apos;ll hear</h2>
         <dl className="gloss">{GLOSSARY.map(([t, d]) => <div key={t} style={{ display: "contents" }}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
         <div className="tiles">
-          <Link className="tile" href="/rules"><b>Rule differences</b><span>Shorter games, five fouls, a closer three-point line.</span><em>Read the rules →</em></Link>
-          <Link className="tile" href="/clubs"><b>Pick a club</b><span>Find a team that suits how you like to watch.</span><em>Browse clubs →</em></Link>
-          <Link className="tile" href="/watch"><b>How to watch</b><span>When games tip off for you, and where to stream.</span><em>Plan your week →</em></Link>
+          <Link className="card tile" href="/rules"><b>Rule differences</b><span>Shorter games, five fouls, a closer three-point line.</span><span className="more">Read the rules →</span></Link>
+          <Link className="card tile" href="/clubs"><b>Pick a club</b><span>Find a team that suits how you like to watch.</span><span className="more">Browse clubs →</span></Link>
+          <Link className="card tile" href="/watch"><b>How to watch</b><span>When games tip off for you, and where to stream.</span><span className="more">Plan your week →</span></Link>
         </div>
       </div></section>
     </>

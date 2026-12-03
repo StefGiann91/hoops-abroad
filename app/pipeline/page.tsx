@@ -19,10 +19,14 @@ const ROAD = [
 
 export default function Pipeline() {
   return (
-    <section className="band dark" style={{ minHeight: "70vh" }}><div className="wrap">
-      <h1 style={{ color: "var(--or)" }}>They played in Europe first</h1>
+    <>
+    <header className="pagehead"><div className="wrap">
+      <h1>They played in Europe first</h1>
       <p className="lede">Before they were NBA stars, these players learned the game as professionals in Europe.</p>
+    </div></header>
+    <section className="band"><div className="wrap">
       <div className="road">{ROAD.map((r) => <div className="stop" key={r.p}><span className="from">{r.f}</span><div><b>{r.p}</b><p>{r.d}</p></div></div>)}</div>
     </div></section>
+    </>
   );
 }
