@@ -282,19 +282,19 @@ export default function GlassCourt({ teams }: { teams: FloorTeam[] }) {
               {/* centre-court crests; in club mode every crest is stacked so changes cross-fade */}
               {b ? (
                 <>
-                  <circle className="halo" cx="1060" cy={CY} r="170" filter="url(#gc-soft)" />
-                  <circle className="halo away" cx="1740" cy={CY} r="170" filter="url(#gc-soft)" />
-                  <circle className="disc" cx="1060" cy={CY} r="130" />
-                  <circle className="disc away" cx="1740" cy={CY} r="130" />
-                  {a.crest && <image href={a.crest} x="965" y="655" width="190" height="190" className="crestimg on" />}
-                  {b.crest && <image href={b.crest} x="1645" y="655" width="190" height="190" className="crestimg on" />}
+                  <circle className="halo" cx="1060" cy={CY} r="250" filter="url(#gc-soft)" />
+                  <circle className="halo away" cx="1740" cy={CY} r="250" filter="url(#gc-soft)" />
+                  <circle className="disc" cx="1060" cy={CY} r="195" />
+                  <circle className="disc away" cx="1740" cy={CY} r="195" />
+                  {a.crest && <image href={a.crest} x="915" y="605" width="290" height="290" className="crestimg on" />}
+                  {b.crest && <image href={b.crest} x="1595" y="605" width="290" height="290" className="crestimg on" />}
                 </>
               ) : (
                 <>
-                  <circle className="halo" cx={CX} cy={CY} r="200" filter="url(#gc-soft)" />
-                  <circle className="disc" cx={CX} cy={CY} r="150" />
+                  <circle className="halo" cx={CX} cy={CY} r="350" filter="url(#gc-soft)" />
+                  <circle className="disc" cx={CX} cy={CY} r="275" />
                   {teams.map((x) => x.crest ? (
-                    <image key={x.key} href={x.crest} x="1290" y="640" width="220" height="220" preserveAspectRatio="xMidYMid meet" className={x.key === a.key ? "crestimg on" : "crestimg"} />
+                    <image key={x.key} href={x.crest} x="1195" y="545" width="410" height="410" preserveAspectRatio="xMidYMid meet" className={x.key === a.key ? "crestimg on" : "crestimg"} />
                   ) : null)}
                 </>
               )}
