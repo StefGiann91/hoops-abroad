@@ -55,7 +55,13 @@ export async function currentUser(): Promise<User | null> {
       "select u.id, u.email, u.name, u.role from sessions s join users u on u.id = s.user_id where s.token_hash = $1 and s.expires_at > now()",
       [sha(t)],
     );
-    return u ?? null;
+    if (!u) return null;
+    // Team access follows the server's team list straight away: no need to sign out and in again.
+    if (u.role !== "admin" && adminEmails().includes(u.email.toLowerCase())) {
+      await q("update users set role = 'admin' where id = $1", [u.id]);
+      u.role = "admin";
+    }
+    return u;
   } catch {
     return null;
   }
