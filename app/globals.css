@@ -468,24 +468,12 @@ kbd{font:600 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;border:1px 
 @media(max-width:900px){.herogrid2{grid-template-columns:minmax(0,1fr)}}
 
 /* the glass court, seen from above */
-.gcourt{position:relative;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));animation:courtin 1.2s var(--ease) both}
 @keyframes courtin{from{opacity:0;transform:translateY(20px) scale(.97)}}
-.gcourt svg{display:block;width:100%;height:auto;border-radius:18px}
-.gcourt .ln{fill:none;stroke:#e9f1ff;stroke-width:9;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s var(--ease) .3s forwards,linepulse 5s ease-in-out 2.8s infinite}
-.gcourt .ln.thin{stroke-width:6}
-.gcourt .ln.board{stroke-width:12}
-.gcourt .ln.hoop{stroke:var(--accent);stroke-width:7}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes linepulse{50%{stroke:#ffffff;opacity:.75}}
-.gcourt .under{transform-origin:1400px 750px;animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.12);opacity:.7}}
-.gcourt .ripple{fill:none;stroke:var(--team,#3d7bff);stroke-width:6;opacity:0;transform-origin:1400px 750px;animation:ripple 5s ease-out 2.6s infinite}
-.gcourt .ripple.r2{animation-delay:5.1s}
 @keyframes ripple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
-.gcourt .sheen{animation:sweep 7s ease-in-out 1s infinite}
 @keyframes sweep{0%{transform:translateX(0)}60%,100%{transform:translateX(4600px)}}
-.gcourt .ball{fill:var(--accent);filter:drop-shadow(0 0 14px var(--accent))}
-.gcourt .score{fill:none;stroke:var(--accent);stroke-width:8;opacity:0;transform-origin:2642px 750px;animation:score 5s ease-out infinite}
 @keyframes score{0%,68%{opacity:0;transform:scale(.6)}72%{opacity:1}100%{opacity:0;transform:scale(3.2)}}
 
 /* my team */
@@ -561,27 +549,8 @@ img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-r
 .map .leader circle{fill:var(--accent)}
 
 /* the arena and its LED glass floor, recoloured for a new club every 5 seconds */
-.gcourt.led svg{border-radius:28px;background:#03060d}
-.gcourt.led .roof{fill:#0d1220;stroke:#2b3550;stroke-width:24}
-.gcourt.led .tier{transition:fill 1.1s var(--ease)}
-.gcourt.led .tier.upper{fill:color-mix(in srgb,var(--c1) 34%,#070b16)}
-.gcourt.led .tier.lower{fill:color-mix(in srgb,var(--c1) 55%,#0a1020)}
-.gcourt.led .walk{fill:none;stroke:color-mix(in srgb,var(--c2) 70%,#3a2a1a);stroke-width:80;transition:stroke 1.1s var(--ease)}
-.gcourt.led .aisles line{stroke:#02040a;stroke-opacity:.55;stroke-width:10}
-.gcourt.led .standname{font:900 300px Archivo,Inter,sans-serif;font-stretch:condensed;letter-spacing:.04em;text-anchor:middle;fill:#eef3ff;fill-opacity:.92;font-family:Archivo,Inter,sans-serif;paint-order:stroke;stroke:color-mix(in srgb,var(--c1) 40%,#000);stroke-width:14;animation:standin 1.1s var(--ease) both}
 @keyframes standin{from{opacity:0}}
-.gcourt.led .lights{fill:none;stroke:#fff6dc;stroke-width:16;stroke-linecap:round;stroke-dasharray:2 120;animation:chase 14s linear infinite}
 @keyframes chase{to{stroke-dashoffset:-1220}}
-.gcourt.led .apron{fill:color-mix(in srgb,var(--c1) 28%,#050912);transition:fill 1.1s var(--ease)}
-.gcourt.led .paintkey{fill:var(--c1);fill-opacity:.55;transition:fill 1.1s var(--ease)}
-.gcourt.led .paint3{fill:var(--c1);fill-opacity:.2;transition:fill 1.1s var(--ease)}
-.gcourt.led .paintmid{fill:var(--c1);fill-opacity:.35;transition:fill 1.1s var(--ease)}
-.gcourt.led .st1{stop-color:var(--c1);transition:stop-color 1.1s var(--ease)}
-.gcourt.led .halo{fill:var(--c1);opacity:.8;transition:fill 1.1s var(--ease)}
-.gcourt.led .disc{fill:#f4f7fc;fill-opacity:.94;stroke:var(--c2);stroke-width:10;transition:stroke 1.1s}
-.gcourt.led .crestimg{opacity:0;transform-origin:1400px 750px;transform:scale(.7) rotate(-12deg);transition:opacity .7s var(--ease),transform .9s var(--ease)}
-.gcourt.led .crestimg.on{opacity:1;transform:none}
-.gcourt.led .wipe{animation:wipe 1.3s var(--ease) both}
 @keyframes wipe{from{transform:translateX(0)}to{transform:translateX(4100px)}}
 .floorbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:14px}
 .floorname{display:inline-flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--muted);font-size:14px}
@@ -591,33 +560,12 @@ img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-r
 .floordots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--dot) 60%,#4a5670);opacity:.5;cursor:pointer;transition:opacity .2s,transform .2s}
 .floordots button.on{opacity:1;transform:scale(1.45);box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--dot)}
 .floordots button:hover{opacity:1}
-@media(prefers-reduced-motion:reduce){.gcourt.led .lights,.gcourt.led .wipe,.gcourt.led .standname{animation:none}.gcourt.led .crestimg{transition:none}}
 
 /* arena v2: 3D camera, crowd, spotlights, projection, live split, info card */
-.gcourt.led{position:relative;outline:none}
-.gcourt.led:focus-visible{box-shadow:0 0 0 2px var(--accent);border-radius:28px}
-.gcourt.led .cam{transform-origin:50% 55%}
-.gcourt.led svg{box-shadow:0 40px 70px -40px rgba(0,0,0,.8)}
-.gcourt.led .tier.away{fill:color-mix(in srgb,var(--c3) 34%,#070b16)}
-.gcourt.led .tier.lower.away{fill:color-mix(in srgb,var(--c3) 55%,#0a1020)}
-.gcourt.led .apron.away{fill:color-mix(in srgb,var(--c3) 28%,#050912)}
-.gcourt.led .paintkey.away,.gcourt.led .paint3.away{fill:var(--c3)}
-.gcourt.versus .paintkey.away,.gcourt.versus .paint3.away{fill:var(--c3)}
-.gcourt.led:not(.versus) .paintkey.away,.gcourt.led:not(.versus) .paint3.away{fill:var(--c1)}
-.gcourt.led .st3{stop-color:var(--c3)}
-.gcourt.led .halo.away{fill:var(--c3)}
-.gcourt.led .disc.away{stroke:var(--c3)}
-.gcourt.led .wave{transform-origin:1400px 750px;animation:wave 9s linear infinite;mix-blend-mode:screen}
 @keyframes wave{to{transform:rotate(360deg)}}
-.gcourt.led .sparks circle{fill:#fffbe8;opacity:0;animation:spark 3s ease-in-out infinite}
-.gcourt.led .sparks circle:nth-child(3n){fill:var(--c2)}
 @keyframes spark{0%,70%,100%{opacity:0}78%{opacity:1}86%{opacity:.2}}
-.gcourt.led .spot{mix-blend-mode:screen}
-.gcourt.led .spot.s1{animation:spot1 11s ease-in-out infinite alternate}
-.gcourt.led .spot.s2{animation:spot2 13s ease-in-out infinite alternate}
 @keyframes spot1{to{transform:translate(1700px,650px)}}
 @keyframes spot2{to{transform:translate(-1600px,-700px)}}
-.gcourt.led .projection{opacity:.1;mix-blend-mode:screen;animation:project 1.6s var(--ease) both}
 @keyframes project{from{opacity:.55;transform:scale(1.25);transform-origin:1400px 750px}}
 .floorcard{position:absolute;left:3%;bottom:21%;max-width:min(320px,62%);padding:14px 16px;border-radius:16px;background:rgba(8,12,24,.62);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 40px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);animation:cardin .7s var(--ease) both;z-index:5;transform:translateZ(0)}
 .floorcard::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:3px;background:var(--c1)}
@@ -632,28 +580,17 @@ img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-r
 .fcscore{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;margin-top:6px}
 .fcscore a{color:#fff;font-weight:700;text-decoration:none}
 .fcscore b{font:800 28px/1 Archivo,Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
-.gcourt.led .floordots{margin-top:14px;justify-content:center}
 @media(max-width:700px),(pointer:coarse){
-  .gcourt.led .wave,.gcourt.led .spot,.gcourt.led .projection{mix-blend-mode:normal}
   .floorcard{position:static;max-width:none;margin-top:12px}
 }
-@media(prefers-reduced-motion:reduce){.gcourt.led svg,.gcourt.led .wave,.gcourt.led .sparks circle,.gcourt.led .spot,.gcourt.led .projection,.floorcard{animation:none;transition:none}.gcourt.led .sparks circle{opacity:.5}}
 /* club names in the stands: white on a dark LED banner, always readable */
-.gcourt.led .banner{fill:#050913;fill-opacity:.82;stroke:var(--c1);stroke-width:12;stroke-opacity:.9;filter:drop-shadow(0 0 30px color-mix(in srgb,var(--c1) 60%,transparent))}
-.gcourt.versus .names g:last-child .banner{stroke:var(--c3)}
-.gcourt.led .standname{fill:#fff;fill-opacity:1;stroke:none;text-shadow:0 0 18px rgba(255,255,255,.35)}
-.gcourt.led{filter:none}
 /* the info card sits under the arena as one strip, so nothing covers the floor or the names */
 .floorcard{position:relative;left:auto;bottom:auto;max-width:none;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px 16px 12px 20px}
 .floorcard .fcname{margin:0;font-size:20px}
 .floorcard .fcnext{margin:0}
 .floorcard .fcscore{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
 .floorcard .fcscore b{font-size:24px;margin-right:10px}
-.gcourt.led .floordots{margin-top:12px}
 /* LED ribbon board circling the stands, carrying the club's name */
-.gcourt.led .ribbon{fill:none;stroke:#04070f;stroke-opacity:.9;stroke-width:300}
-.gcourt.led .ribbon.edge{stroke:var(--c1);stroke-opacity:.95;stroke-width:324;transition:stroke 1.1s var(--ease)}
-.gcourt.led .ribbontext{font:900 230px Archivo,Inter,sans-serif;letter-spacing:.06em;fill:#fff;animation:standin .9s var(--ease) both}
 
 /* blog */
 .blogbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
@@ -700,3 +637,83 @@ img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-r
 .importbox label{display:grid;gap:3px;font-weight:400}
 .importbox small{color:var(--muted);font-size:13px}
 .importbox .okmsg,.importbox .errmsg{margin:0}
+
+/* arena v3: stacked layers. Only colours repaint; everything that moves is transform/opacity. */
+.arena{position:relative;outline:none;--u:calc(100cqw / 5040);--t:1.5s}
+.arena .stage{position:relative;aspect-ratio:5040/3540;container-type:inline-size;animation:arenain 1.2s var(--ease) both}
+.arena:focus-visible .stage{outline:2px solid var(--accent);outline-offset:4px;border-radius:20% / 28%}
+@keyframes arenain{from{opacity:0;transform:scale(.97)}}
+.arena .layer{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.arena .aglow{position:absolute;inset:-18% -14%;background-color:var(--c1);opacity:.2;transition:background-color var(--t) ease-in-out;-webkit-mask-image:radial-gradient(closest-side,#000 25%,rgba(0,0,0,.4) 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 25%,rgba(0,0,0,.4) 62%,transparent 100%);pointer-events:none}
+.arena .roof{fill:#0a0f1d;stroke:#27314c;stroke-width:16}
+.arena .tier{transition:fill var(--t) ease-in-out}
+.arena .tier.upper{fill:color-mix(in srgb,var(--c1) 34%,#070b16)}
+.arena .tier.lower{fill:color-mix(in srgb,var(--c1) 55%,#0a1020)}
+.arena .tier.upper.away{fill:color-mix(in srgb,var(--c3) 34%,#070b16)}
+.arena .tier.lower.away{fill:color-mix(in srgb,var(--c3) 55%,#0a1020)}
+.arena .walk{fill:none;stroke:color-mix(in srgb,var(--c2) 70%,#3a2a1a);stroke-width:80;transition:stroke var(--t) ease-in-out}
+.arena .aisles line{stroke:#02040a;stroke-opacity:.55;stroke-width:10}
+.arena .ribbon{fill:none;stroke:#04070f;stroke-opacity:.92;stroke-width:300}
+.arena .ribbon.edge{stroke:var(--c1);stroke-opacity:.95;stroke-width:324;transition:stroke var(--t) ease-in-out}
+.arena .waveclip{position:absolute;overflow:hidden;border-radius:18.9% / 27.6%;pointer-events:none}
+.arena .wave{position:absolute;left:-15%;top:50%;width:130%;margin-top:-65%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 285deg,rgba(255,255,255,.13) 340deg,rgba(255,255,255,0) 360deg);animation:arspin 12s linear infinite;will-change:transform}
+@keyframes arspin{to{transform:rotate(360deg)}}
+.arena .sparks circle{fill:#fffbe8}
+.arena .sparks{opacity:0;animation:artwinkle 4.2s ease-in-out infinite;will-change:opacity}
+.arena .sparks.k1{animation-duration:5.6s;animation-delay:-1.3s}
+.arena .sparks.k2{animation-duration:6.8s;animation-delay:-3.1s}
+.arena .sparks.k3{animation-duration:3.4s;animation-delay:-.6s}
+@keyframes artwinkle{0%,100%{opacity:0}18%{opacity:.95}34%{opacity:.2}52%{opacity:.8}70%{opacity:0}}
+.arena .lights rect{fill:none;stroke:#fff6dc;stroke-width:16;stroke-linecap:round;stroke-dasharray:2 242}
+.arena .lights rect.halo{stroke-width:54;stroke-opacity:.14}
+.arena .lights.b rect{stroke-dashoffset:122}
+.arena .lights{animation:arlight 2.8s ease-in-out infinite alternate;will-change:opacity}
+.arena .lights.b{animation-direction:alternate-reverse}
+@keyframes arlight{from{opacity:1}to{opacity:.28}}
+.arena .apron{fill:color-mix(in srgb,var(--c1) 28%,#050912);transition:fill var(--t) ease-in-out}
+.arena .apron.away{fill:color-mix(in srgb,var(--c3) 28%,#050912)}
+.arena .st1{stop-color:var(--c1);transition:stop-color var(--t) ease-in-out}
+.arena .st3{stop-color:var(--c3);transition:stop-color var(--t) ease-in-out}
+.arena .paintkey{fill:var(--c1);fill-opacity:.55;transition:fill var(--t) ease-in-out}
+.arena .paint3{fill:var(--c1);fill-opacity:.2;transition:fill var(--t) ease-in-out}
+.arena .paintmid{fill:var(--c1);fill-opacity:.35;transition:fill var(--t) ease-in-out}
+.arena.versus .paintkey.away,.arena.versus .paint3.away{fill:var(--c3)}
+.arena .lines *{fill:none;stroke:#eef4ff;stroke-width:9}
+.arena .lines .thin{stroke-width:6}
+.arena .lines .board{stroke-width:12}
+.arena .lines .hoop{stroke:var(--accent);stroke-width:7}
+.arena .lines.soft *{stroke:#9fc0ff;stroke-opacity:.18;stroke-width:34}
+.arena .floor{position:absolute;overflow:hidden;pointer-events:none}
+.arena .projection{position:absolute;top:0;left:50%;height:100%;width:53.57%;margin-left:-26.79%;object-fit:contain;opacity:0;transform:scale(1.12);transition:opacity 1.2s ease,transform 1.8s var(--ease)}
+.arena .projection.on{opacity:.1;transform:none}
+.arena .projection.left{left:25%}
+.arena .projection.right{left:75%}
+.arena .spot{position:absolute;width:27%;aspect-ratio:1.27;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.2),rgba(255,255,255,0));will-change:transform}
+.arena .spot.s1{left:4%;top:7%;animation:arspot1 11s ease-in-out infinite alternate}
+.arena .spot.s2{left:68%;top:53%;animation:arspot2 13s ease-in-out infinite alternate}
+@keyframes arspot1{to{transform:translate(225%,110%)}}
+@keyframes arspot2{to{transform:translate(-210%,-115%)}}
+.arena .wipe{position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.14),rgba(255,255,255,0));transform:translateX(-110%);animation:arwipe 1.6s var(--ease) both}
+@keyframes arwipe{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+.arena .centre{position:absolute;left:50%;top:50%;width:10.913%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.arena .centre.small{width:7.74%}
+.arena .disc{position:absolute;inset:0;border-radius:50%;background:#f4f7fc;border:calc(var(--u) * 10) solid var(--c2);box-shadow:0 0 calc(var(--u) * 110) calc(var(--u) * 30) color-mix(in srgb,var(--c1) 85%,transparent);transition:border-color var(--t) ease-in-out,box-shadow var(--t) ease-in-out}
+.arena .centre.away .disc{border-color:var(--c3);box-shadow:0 0 calc(var(--u) * 110) calc(var(--u) * 30) color-mix(in srgb,var(--c3) 85%,transparent)}
+.arena .crestimg{position:absolute;left:12.7%;top:12.7%;width:74.6%;height:74.6%;object-fit:contain;opacity:0;transform:scale(.86);transition:opacity .7s ease,transform 1s var(--ease)}
+.arena .crestimg.on{opacity:1;transform:none}
+.arena .names{position:absolute;inset:0;pointer-events:none;transition:opacity .5s ease}
+.arena .names.out{opacity:0}
+.arena .board{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.arena .run{white-space:nowrap;color:#fff;font-family:Archivo,Inter,sans-serif;font-weight:800;font-stretch:normal;font-size:2vw;font-size:calc(var(--u) * var(--size));line-height:1;letter-spacing:.06em;animation:arname 5s linear infinite;will-change:transform,opacity}
+@keyframes arname{0%{transform:translateX(calc(var(--u) * var(--travel) * -1));opacity:0}9%{opacity:1}90%{opacity:1}100%{transform:translateX(calc(var(--u) * var(--travel)));opacity:0}}
+.arena .floorcard{animation:none;min-height:54px}
+.arena .floorcard::before{transition:background-color var(--t) ease-in-out}
+.arena .floorcard .fcin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;flex:1;animation:arfade .7s ease both}
+@keyframes arfade{from{opacity:0}}
+.arena .floordots{margin-top:12px;justify-content:center}
+@media(prefers-reduced-motion:reduce){
+  .arena .stage,.arena .wave,.arena .sparks,.arena .lights,.arena .spot,.arena .run,.arena .floorcard .fcin{animation:none}
+  .arena .sparks{opacity:.5}
+  .arena .wipe{display:none}
+  .arena *{transition:none!important}
+}
