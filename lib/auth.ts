@@ -27,7 +27,8 @@ export async function verifyPassword(pw: string, stored: string) {
 const sha = (t: string) => createHash("sha256").update(t).digest("hex");
 
 export function adminEmails() {
-  return (process.env.ADMIN_EMAILS || "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+  // ADMIN_EMAIL (without the s) is accepted too, since it is an easy slip when typing the setting.
+  return `${process.env.ADMIN_EMAILS || ""},${process.env.ADMIN_EMAIL || ""}`.split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter(Boolean);
 }
 
 export async function startSession(userId: number) {
