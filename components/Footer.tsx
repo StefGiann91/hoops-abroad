@@ -5,8 +5,8 @@ export default function Footer() {
   return (
     <footer className="foot">
       <div className="wrap footgrid">
-        <div>
-          <h2 className="h3">The weekly email</h2>
+        <div id="signup">
+          <h2 className="h3">The EuroLeague in 5 minutes a week.</h2>
           <p className="muted">Every round&apos;s results, one club to know and one prospect to watch. Free.</p>
           <NewsletterForm source="footer" />
         </div>

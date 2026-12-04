@@ -653,4 +653,4 @@ img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-r
 /* LED ribbon board circling the stands, carrying the club's name */
 .gcourt.led .ribbon{fill:none;stroke:#04070f;stroke-opacity:.9;stroke-width:300}
 .gcourt.led .ribbon.edge{stroke:var(--c1);stroke-opacity:.95;stroke-width:324;transition:stroke 1.1s var(--ease)}
-.gcourt.led .ribbontext{font:900 230px Archivo,Inter,sans-serif;fill:#fff;animation:standin .9s var(--ease) both}
+.gcourt.led .ribbontext{font:900 230px Archivo,Inter,sans-serif;letter-spacing:.06em;fill:#fff;animation:standin .9s var(--ease) both}

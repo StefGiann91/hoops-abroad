@@ -25,8 +25,10 @@ export type FloorTeam = {
 
 const EVERY_MS = 5000;
 const CX = 1400, CY = 750;
-const RIBBON_SPEED = 330; // court units per second
+const RIBBON_SPEED = 300; // court units per second
+const RIBBON_LEAD = (RIBBON_SPEED * EVERY_MS) / 2000; // how far before centre the name starts
 const HALF_RING = 6642; // length of each half of the ribbon board, in court units
+const RUN_CENTRE = 3321; // middle of the long straight, measured along each half
 
 // Phone lights and camera flashes in the stands: fixed pseudo-random spots in the bowl.
 const SPARKS = (() => {
@@ -97,8 +99,12 @@ export default function GlassCourt({ teams }: { teams: FloorTeam[] }) {
     return () => clearInterval(id);
   }, [count, paused]);
 
-  // The name circles the arena: move both halves of the ribbon a little each frame (about
-  // 30 times a second), clockwise. Paused while the tab is hidden or motion is reduced.
+  // The name glides round the arena, clockwise, about 30 steps a second. Each time the club
+  // changes, the name starts just left of centre on the top run (and right of centre on the
+  // bottom run) so that it passes the middle of the long sides, upright and easy to read,
+  // during the club's 5 seconds. Paused while the tab is hidden or motion is reduced.
+  const sceneStart = useRef(0);
+  useEffect(() => { sceneStart.current = performance.now(); }, [s?.key]);
   useEffect(() => {
     if (still) return;
     let raf = 0, last = 0;
@@ -106,10 +112,12 @@ export default function GlassCourt({ teams }: { teams: FloorTeam[] }) {
       raf = requestAnimationFrame(tick);
       if (document.hidden || t - last < 33) return;
       last = t;
+      const travelled = ((t - sceneStart.current) / 1000) * RIBBON_SPEED - RIBBON_LEAD;
       root.current?.querySelectorAll<SVGTextPathElement>(".ribbontext textPath").forEach((el) => {
-        const unit = Number(el.dataset.unit), dir = Number(el.dataset.dir);
-        const moved = ((t / 1000) * RIBBON_SPEED) % unit;
-        el.setAttribute("startOffset", String(Math.round(dir > 0 ? moved - unit : -moved)));
+        const dir = Number(el.dataset.dir), lap = Number(el.dataset.lap);
+        const mid = RUN_CENTRE + dir * travelled;
+        const pos = ((mid % HALF_RING) + HALF_RING) % HALF_RING;
+        el.setAttribute("startOffset", String(Math.round(pos - lap * HALF_RING)));
       });
     };
     raf = requestAnimationFrame(tick);
@@ -218,23 +226,18 @@ export default function GlassCourt({ teams }: { teams: FloorTeam[] }) {
               <g className="sparks">
                 {SPARKS.map((p, n) => <circle key={n} cx={p.x} cy={p.y} r={n % 5 ? 7 : 11} style={{ animationDelay: `${p.d}s`, animationDuration: `${p.t}s` }} />)}
               </g>
-              {/* LED ribbon board running round the upper tier: the club's name circles the arena
-                  clockwise. It is drawn as two halves so the letters stay the right way up on
-                  both the top and the bottom run. */}
+              {/* LED ribbon board running round the upper tier. The club's name glides clockwise
+                  along it: once on the top run and once on the bottom run, never repeated side by
+                  side. Each run has its own path so the letters stay the right way up, and a second
+                  copy one lap behind lets the name wrap round the end of its run. */}
               <rect x="-790" y="-690" width="4380" height="2880" rx="720" className="ribbon edge" />
               <rect x="-790" y="-690" width="4380" height="2880" rx="720" className="ribbon" />
-              <g key={`n-${s.key}`} className="names">
-                {[{ id: "gc-top", n: topName, dir: 1 }, { id: "gc-bottom", n: bottomName, dir: -1 }].map(({ id, n, dir }) => {
-                  const unit = (n.length + 5) * 165; // length of one "NAME • " along the ribbon
-                  const copies = Math.ceil(HALF_RING / unit) + 2;
-                  return (
-                    <text key={id} className="ribbontext" dy="80" textLength={copies * unit} lengthAdjust="spacing">
-                      <textPath href={`#${id}`} startOffset={dir > 0 ? -unit : 0} data-unit={unit} data-dir={dir}>
-                        {`${n}\u00A0\u00A0•\u00A0\u00A0`.repeat(copies)}
-                      </textPath>
-                    </text>
-                  );
-                })}
+              <g key={`n-${s.key}`} className="names" aria-hidden="true">
+                {[{ id: "gc-top", n: topName, dir: 1 }, { id: "gc-bottom", n: bottomName, dir: -1 }].flatMap(({ id, n, dir }) => [0, 1].map((lap) => (
+                  <text key={`${id}-${lap}`} className="ribbontext" dy="80" textAnchor="middle">
+                    <textPath href={`#${id}`} startOffset={RUN_CENTRE - lap * HALF_RING} data-dir={dir} data-lap={lap}>{n}</textPath>
+                  </text>
+                )))}
               </g>
             {/* the two halves of the ribbon meet at the middle of each short side: the names fade
                   out and back in there, so the change of direction is not abrupt */}
