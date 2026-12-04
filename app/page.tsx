@@ -32,6 +32,7 @@ export default async function Home() {
             </h1>
             <p className="lede">Weekly EuroLeague results, standings, every club&apos;s roster and history, and the next stars before they reach the NBA.</p>
             <div className="btns"><Link className="btn" href="/signup">Join free</Link><Link className="btn ghost" href="/start-here">New here? Start with the guide</Link></div>
+            <Link href="/watch" className="tipoff"><span>Most games tip off</span> <b>19:00–21:00 CET</b> <span>=</span> <b>1–3 PM ET</b> <span className="arr">→</span></Link>
           </div>
           <div className="card latest glow">
             {lead ? (
@@ -48,6 +49,7 @@ export default async function Home() {
         </div>
       </section>
 
+      <div className="glassfloor" aria-hidden="true"><span /></div>
       <section className="statstrip-wrap">
         <div className="wrap statstrip">
           <div><b data-count={clubs.length}>{clubs.length}</b><span>clubs</span></div>
@@ -92,7 +94,7 @@ export default async function Home() {
         <div className="rail">
           {rail.map((c) => {
             const cat = c.catalog;
-            const col = cat ? (cat.colors[0] === "#ffffff" ? cat.colors[1] : cat.colors[0]) : "#ff6b1a";
+            const col = cat ? (cat.colors[0] === "#ffffff" ? cat.colors[1] : cat.colors[0]) : "#3d7bff";
             return (
               <Link key={c.key} href={`/clubs/${c.key}`} className="railcard glow tilt" style={{ ["--club" as string]: col }}>
                 <span className="rcode" aria-hidden="true">{cat?.short ?? c.code}</span>

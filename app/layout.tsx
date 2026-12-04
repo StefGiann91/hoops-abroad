@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   title: { default: "Hoops Abroad", template: "%s · Hoops Abroad" },
   description: "European basketball for American fans: EuroLeague results, standings, clubs, rosters, history and weekly updates.",
   icons: { icon: "/favicon.svg" },
-  openGraph: { siteName: "Hoops Abroad", type: "website", url: "https://hoopsabroad.com", images: [{ url: "/img/og.jpg", width: 2688, height: 1520 }] },
+  openGraph: { siteName: "Hoops Abroad", type: "website", url: "https://hoopsabroad.com", images: [{ url: "/img/og.jpg", width: 1200, height: 630 }] },
 };
 
 // Every page shows the signed-in state in the header, so pages render per request.
 export const dynamic = "force-dynamic";
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b0d10", colorScheme: "dark" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#070b16", colorScheme: "dark" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [user, clubs] = await Promise.all([currentUser(), allClubs().catch(() => [])]);

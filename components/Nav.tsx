@@ -16,7 +16,7 @@ export function Logo() {
   return (
     <svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true">
       <circle cx="13" cy="13" r="12" fill="var(--accent)" />
-      <path d="M1.5 13h23M13 1.5v23M5 4.5c4 4 4 13 0 17M21 4.5c-4 4-4 13 0 17" stroke="#0b0d10" strokeWidth="1.6" fill="none" />
+      <path d="M1.5 13h23M13 1.5v23M5 4.5c4 4 4 13 0 17M21 4.5c-4 4-4 13 0 17" stroke="#070b16" strokeWidth="1.6" fill="none" />
     </svg>
   );
 }
