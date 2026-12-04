@@ -656,7 +656,7 @@ img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-r
 .gcourt.led .ribbontext{font:900 230px Archivo,Inter,sans-serif;letter-spacing:.06em;fill:#fff;animation:standin .9s var(--ease) both}
 
 /* blog */
-.blogtabs{margin-bottom:22px}
+.blogbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
 .posts{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
 .post{padding:0;overflow:hidden;gap:0}
 .post .pbody{display:flex;flex-direction:column;gap:9px;padding:20px;flex:1}
@@ -696,3 +696,7 @@ img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-r
 .kinds small{color:var(--muted);font-size:13px}
 .kinds input[type=radio]{width:18px;height:18px;min-height:0;padding:0;margin:3px 0 0;flex:none;accent-color:var(--accent)}
 @media(max-width:600px){.kinds{grid-template-columns:minmax(0,1fr)}}
+.importbox{display:grid;gap:8px;padding:14px 16px;margin-bottom:18px;border:1px dashed #3a4664;border-radius:12px;background:rgba(244,193,79,.04)}
+.importbox label{display:grid;gap:3px;font-weight:400}
+.importbox small{color:var(--muted);font-size:13px}
+.importbox .okmsg,.importbox .errmsg{margin:0}

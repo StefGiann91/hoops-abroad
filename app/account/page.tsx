@@ -14,7 +14,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const denied = (await searchParams).denied;
   return (
     <section className="band"><div className="wrap"><div className="authbox card">
-      {denied && <p className="notice">That area is for the Hoops Abroad team only.</p>}
+      {denied && <p className="notice">That area is for the Hoops Abroad team only. You&apos;re signed in as {u.email}, which isn&apos;t a team account.</p>}
       <h1>Your account</h1>
       <p className="muted">{u.email}{u.role === "admin" && <> · <Link href="/admin">Admin</Link></>}</p>
       <AccountForm name={u.name} subscribed={!!sub} />

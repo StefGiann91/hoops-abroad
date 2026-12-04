@@ -1,6 +1,7 @@
 "use client";
 import { useActionState, useRef, useState } from "react";
 import { addClub, addResults, runSync, saveClub, savePost, type AdminState } from "./actions";
+import { importArticle } from "./importDoc";
 
 function Msg({ s }: { s: AdminState }) {
   return <>{s.error && <p className="errmsg" role="alert">{s.error}</p>}{s.message && !s.error && <p className={s.ok ? "okmsg" : "notice"} role="status">{s.message}</p>}</>;
@@ -12,7 +13,26 @@ export function PostForm({ post, saved, games = [] }: { post?: P; saved?: boolea
   const [s, action, pending] = useActionState<AdminState, FormData>(savePost, saved ? { ok: true, message: "Saved." } : {});
   const [kind, setKind] = useState(post?.kind === "update" ? "update" : "report");
   const [gameId, setGameId] = useState(post?.game_id ? String(post.game_id) : "");
-  const title = useRef<HTMLInputElement>(null), round = useRef<HTMLInputElement>(null);
+  const title = useRef<HTMLInputElement>(null), round = useRef<HTMLInputElement>(null), summary = useRef<HTMLInputElement>(null), body = useRef<HTMLTextAreaElement>(null);
+  const [imp, setImp] = useState<{ ok?: string; error?: string; busy?: boolean }>({});
+  // Reads a Word or text file in the browser and fills in the boxes below, ready to check and save.
+  const upload = async (input: HTMLInputElement) => {
+    const file = input.files?.[0];
+    input.value = "";
+    if (!file) return;
+    if (body.current?.value.trim() && !confirm("Replace what's in the editor with the text from this file?")) return;
+    setImp({ busy: true });
+    try {
+      const a = await importArticle(file);
+      const game = games.find((g) => String(g.id) === gameId);
+      if (body.current) body.current.value = a.body;
+      if (a.title && title.current && (!title.current.value.trim() || title.current.value === game?.title)) title.current.value = a.title.slice(0, 160);
+      if (a.summary && summary.current && !summary.current.value.trim()) summary.current.value = a.summary;
+      setImp({ ok: `Loaded "${file.name}": ${a.words.toLocaleString("en-US")} words. Check it below, then press Save.${a.pictures ? ` The file has ${a.pictures} ${a.pictures === 1 ? "picture" : "pictures"}; pictures don't come across, so add them under "Photos and files".` : ""}` });
+    } catch (e) {
+      setImp({ error: (e as Error).message });
+    }
+  };
   const report = kind === "report";
   // Picking a game fills in the title and round, unless you have already typed your own.
   const pick = (id: string) => {
@@ -38,12 +58,19 @@ export function PostForm({ post, saved, games = [] }: { post?: P; saved?: boolea
           </select>
           <small>The report shows this game&apos;s final score and both crests at the top, and the game&apos;s score card links to the report.</small></div>
       )}
+      <div className="importbox">
+        <label htmlFor="article"><b>Already written it? Upload the article.</b><small>Choose a Word document (.docx) or a text file and the title and text are filled in below. From Google Docs: File → Download → Microsoft Word.</small></label>
+        <input id="article" type="file" accept=".docx,.txt,.md,.markdown,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(e) => upload(e.currentTarget)} disabled={imp.busy} />
+        {imp.busy && <p className="muted small" role="status">Reading the file…</p>}
+        {imp.ok && <p className="okmsg" role="status">{imp.ok}</p>}
+        {imp.error && <p className="errmsg" role="alert">{imp.error}</p>}
+      </div>
       <div className="row2">
         <div className="field"><label htmlFor="title">Title</label><input id="title" name="title" ref={title} defaultValue={post?.title} required maxLength={160} /></div>
         <div className="field"><label htmlFor="round">Round or week</label><input id="round" name="round" ref={round} defaultValue={post?.round} placeholder="Round 14" maxLength={60} /></div>
       </div>
-      <div className="field"><label htmlFor="summary">Short summary</label><input id="summary" name="summary" defaultValue={post?.summary} maxLength={400} /><small>One or two sentences, shown on cards and in link previews.</small></div>
-      <div className="field"><label htmlFor="body">{report ? "Report" : "Write-up"}</label><textarea id="body" name="body" defaultValue={post?.body} rows={18} />
+      <div className="field"><label htmlFor="summary">Short summary</label><input id="summary" name="summary" ref={summary} defaultValue={post?.summary} maxLength={400} /><small>One or two sentences, shown on cards and in link previews.</small></div>
+      <div className="field"><label htmlFor="body">{report ? "Report" : "Write-up"}</label><textarea id="body" name="body" ref={body} defaultValue={post?.body} rows={18} />
         <small>Blank line between paragraphs. &quot;## &quot; for a heading, &quot;- &quot; for a list, &quot;&gt; &quot; for a quote, **bold**, [link text](https://…).</small></div>
       <div className="field"><label htmlFor="files">Photos and files</label><input id="files" name="files" type="file" multiple accept="image/*,.pdf,.csv,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx" /><small>The first photo becomes the cover picture. Images, PDF, Word, Excel, PowerPoint, CSV or text, up to 10 MB each. Only use photos you have the right to publish.</small></div>
       <label className="check"><input type="checkbox" name="published" defaultChecked={post?.published} /> Published (visible on the site)</label>

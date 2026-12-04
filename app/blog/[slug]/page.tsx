@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Crest from "@/components/Crest";
 import NewsletterForm from "@/components/NewsletterForm";
 import PostCard, { KIND_LABEL, postDate } from "@/components/PostCard";
+import { currentUser } from "@/lib/auth";
 import { allClubs, crestFor, gamesByIds, postBySlug, postFiles, publishedPosts, readingMinutes } from "@/lib/league";
 import { renderText } from "@/lib/markdown";
 
@@ -27,7 +28,7 @@ function gameDay(d: string) {
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = await postBySlug((await params).slug);
   if (!p) notFound();
-  const [files, clubs, recent, games] = await Promise.all([postFiles(p.id), allClubs(), publishedPosts(4), gamesByIds([p.game_id])]);
+  const [files, clubs, recent, games, me] = await Promise.all([postFiles(p.id), allClubs(), publishedPosts(4), gamesByIds([p.game_id]), currentUser()]);
   const game = p.game_id ? games[p.game_id] : undefined;
   const more = recent.filter((x) => x.id !== p.id).slice(0, 3);
   const moreGames = await gamesByIds(more.map((x) => x.game_id));
@@ -43,6 +44,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <>
       <header className="pagehead"><div className="wrap">
         <Link href="/blog" className="back">← Blog</Link>
+        {me?.role === "admin" && <Link href={`/admin/posts/${p.id}`} className="back" style={{ marginLeft: 20, color: "var(--accent)" }}>Edit this post</Link>}
         <p className="kicker">{[KIND_LABEL[p.kind] ?? "Post", p.round].filter(Boolean).join(" · ")}</p>
         <h1>{p.title}</h1>
         {p.summary && <p className="lede">{p.summary}</p>}
