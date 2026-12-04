@@ -20,7 +20,7 @@ export default async function ClubPage({ params }: { params: Promise<{ key: stri
   const [clubs, players, results] = await Promise.all([allClubs(), roster(c.code), clubResults(c.code, c.name)]);
   const cat = c.catalog;
   const rivals = (cat?.rivals ?? []).map((r) => clubs.find((x) => x.key === r)).filter((x) => !!x);
-  const pins = clubs.filter((x) => x.lat != null).map((x) => ({ key: x.key, name: x.name, lat: x.lat!, lon: x.lon! }));
+  const pins = clubs.filter((x) => x.lat != null).map((x) => ({ key: x.key, name: x.name, lat: x.lat!, lon: x.lon!, crest: x.crest }));
   return (
     <>
       <header className="pagehead clubhead" style={{ ["--club" as string]: cat ? (cat.colors[0] === "#ffffff" ? cat.colors[1] : cat.colors[0]) : "var(--accent)" }}>

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Clubs() {
   const clubs = await allClubs();
-  const pins = clubs.filter((c) => c.lat != null).map((c) => ({ key: c.key, name: c.name, lat: c.lat!, lon: c.lon! }));
+  const pins = clubs.filter((c) => c.lat != null).map((c) => ({ key: c.key, name: c.name, lat: c.lat!, lon: c.lon!, crest: c.crest }));
   return (
     <>
       <header className="pagehead"><div className="wrap"><h1>Clubs</h1><p className="lede">Every EuroLeague club, from Madrid to Dubai. Pick one to see its roster, history and trophies.</p></div></header>

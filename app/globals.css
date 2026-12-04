@@ -551,3 +551,11 @@ img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-r
 .form i.w{background:#3ddc84;opacity:1}
 .formh{white-space:nowrap}
 @media(max-width:700px){.form{gap:3px}.form i{width:7px;height:7px}}
+/* map markers: crests on light plates, fanned out where clubs share a city */
+.map .plate{fill:#f4f7fc;stroke:var(--accent);stroke-width:2;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.map .mpin image{pointer-events:none}
+.map .mpin{cursor:pointer}
+.map .mpin .plate{transition:stroke-width .2s}
+.map .mpin:hover .plate,.map .mpin:focus .plate{stroke:#fff;stroke-width:3}
+.map .leader line{stroke:var(--accent);stroke-width:1.2;opacity:.7}
+.map .leader circle{fill:var(--accent)}
