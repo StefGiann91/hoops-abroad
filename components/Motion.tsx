@@ -7,11 +7,7 @@ import { useEffect } from "react";
 // tilts cards marked .tilt, and draws the reading-progress bar. Nothing moves when the
 // visitor has asked their system for reduced motion.
 
-const REVEAL = [
-  ".band h2", ".band .card", ".band .lede", ".results > *", ".clubgrid > *", ".tiles > *", ".posts > *",
-  ".table tbody tr", ".mini li", ".postlist li", ".cups .cup", ".stats > *", ".statstrip > *", ".ladder > *",
-  ".road > *", ".champs li", ".bars > *", "[data-reveal]",
-].join(",");
+const REVEAL = [".band h2", ".band .card", ".results > *", ".clubgrid > *", ".posts > *", ".cups .cup", "[data-reveal]"].join(",");
 
 export default function Motion() {
   const path = usePathname();

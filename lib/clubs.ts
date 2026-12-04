@@ -162,12 +162,15 @@ export const CLUBS: Club[] = [
     aliases: ["hapoel tel aviv", "hapoel ibi tel aviv"],
   },
   {
-    slug: "monaco", lat: 43.7384, lon: 7.4246, elCode: "MCO", name: "AS Monaco", short: "MON", city: "Monaco", country: "Monaco", league: "LNB Élite (France)",
-    colors: ["#e30613", "#ffffff"], tags: ["Contender", "Offense", "New money"],
-    blurb: "A newer power that built a winner fast. A fun, fast team to watch.",
-    story: ["Monaco climbed from France's lower divisions to EuroLeague Final Fours in about a decade."],
-    titles: [], rivals: [], nba: ["Mike James"],
-    aliases: ["monaco", "as monaco", "as monaco basket"],
+    slug: "besiktas", lat: 41.0422, lon: 29.0083, elCode: "BES", name: "Beşiktaş", short: "BJK", city: "Istanbul", country: "Türkiye", league: "Basketbol Süper Ligi",
+    colors: ["#111111", "#ffffff"], tags: ["Atmosphere", "History", "New money"],
+    blurb: "One of Istanbul's great sporting names, back among Europe's elite in 2026-27.",
+    story: [
+      "Beşiktaş is best known abroad for football, but its basketball team has a long history and won the Turkish league and cup double in 2012.",
+      "It signed Allen Iverson in 2010 and Deron Williams during the 2011 NBA lockout. Now it makes a third Istanbul club in the EuroLeague, alongside Fenerbahçe and Anadolu Efes.",
+    ],
+    titles: [], rivals: ["fenerbahce", "anadolu-efes"], nba: ["Allen Iverson", "Deron Williams"],
+    aliases: ["besiktas", "beşiktaş", "besiktas fuzul istanbul", "besiktas istanbul"],
   },
   {
     slug: "paris", lat: 48.8566, lon: 2.3522, elCode: "PRS", name: "Paris Basketball", short: "PRS", city: "Paris", country: "France", league: "LNB Élite",
@@ -218,6 +221,31 @@ export const CLUBS: Club[] = [
     aliases: ["dubai", "dubai basketball"],
   },
 ];
+
+// Official crests, as published in the EuroLeague's own club data (2026-27 season).
+// The automatic sync refreshes them; these make sure every club shows its real logo from the start.
+export const CRESTS: Record<string, string> = {
+  "IST": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
+  "MIL": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
+  "BES": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png",
+  "RED": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
+  "DUB": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
+  "BAR": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png",
+  "MUN": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
+  "ULK": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png",
+  "HTA": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
+  "BAS": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
+  "ASV": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png",
+  "TEL": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
+  "OLY": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png",
+  "PAN": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
+  "PRS": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
+  "PAR": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
+  "MAD": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png",
+  "PAM": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
+  "VIR": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
+  "ZAL": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png"
+};
 
 export const TAGS: Tag[] = ["Contender", "Atmosphere", "Rivalry", "History", "Development", "Offense", "New money"];
 

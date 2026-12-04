@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import CommandK from "@/components/CommandK";
 import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
+import TeamHighlight from "@/components/TeamHighlight";
+import { autoSync } from "@/lib/euroleague";
+import { hasDb } from "@/lib/db";
 import Nav from "@/components/Nav";
 import { currentUser } from "@/lib/auth";
 import { allClubs } from "@/lib/league";
@@ -21,6 +24,7 @@ export const dynamic = "force-dynamic";
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#070b16", colorScheme: "dark" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  if (hasDb()) autoSync(); // refreshes scores, logos and rosters from the EuroLeague in the background
   const [user, clubs] = await Promise.all([currentUser(), allClubs().catch(() => [])]);
   const quick = clubs.map((c) => {
     const col = c.catalog ? (c.catalog.colors[0] === "#ffffff" ? c.catalog.colors[1] : c.catalog.colors[0]) : "#9aa3af";
@@ -43,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer />
         <CommandK clubs={quick} />
         <Motion />
+        <TeamHighlight />
       </body>
     </html>
   );

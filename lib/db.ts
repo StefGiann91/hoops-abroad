@@ -76,6 +76,8 @@ create table if not exists results (
   created_at timestamptz not null default now()
 );
 create index if not exists results_played_on on results(played_on);
+alter table results add column if not exists tip_at timestamptz;
+alter table results add column if not exists venue text not null default '';
 create table if not exists clubs (
   code text primary key,
   name text not null,

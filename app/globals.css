@@ -457,3 +457,78 @@ kbd{font:600 11px Inter,sans-serif;padding:2px 6px;border-radius:5px;border:1px 
 .map .pin{filter:drop-shadow(0 0 4px rgba(242,193,78,.8))}
 .tipoff{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:22px;padding:8px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(15,21,36,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;color:var(--muted);text-decoration:none;animation:rise .9s var(--ease) .85s both}
 .tipoff b{color:var(--ink);font-weight:600}.tipoff .arr{color:var(--accent);transition:transform .2s}.tipoff:hover .arr{transform:translateX(3px)}
+
+/* ───────── simpler layout ───────── */
+.band.tight{padding:clamp(28px,4vw,48px) 0}
+.tilt{transform:none!important}
+.hero2{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:clamp(40px,6vw,80px) 0;background:radial-gradient(900px 500px at 80% 50%,rgba(61,123,255,.14),transparent 70%),var(--bg)}
+.herogrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero2 h1{font-size:clamp(40px,5.4vw,72px);max-width:13ch}
+.hero2 .lede{margin-top:16px}
+@media(max-width:900px){.herogrid2{grid-template-columns:minmax(0,1fr)}}
+
+/* the glass court, seen from above */
+.gcourt{position:relative;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));animation:courtin 1.2s var(--ease) both}
+@keyframes courtin{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.gcourt svg{display:block;width:100%;height:auto;border-radius:18px}
+.gcourt .ln{fill:none;stroke:#e9f1ff;stroke-width:9;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s var(--ease) .3s forwards,linepulse 5s ease-in-out 2.8s infinite}
+.gcourt .ln.thin{stroke-width:6}
+.gcourt .ln.board{stroke-width:12}
+.gcourt .ln.hoop{stroke:var(--accent);stroke-width:7}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes linepulse{50%{stroke:#ffffff;opacity:.75}}
+.gcourt .under{transform-origin:1400px 750px;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.7}}
+.gcourt .ripple{fill:none;stroke:var(--team,#3d7bff);stroke-width:6;opacity:0;transform-origin:1400px 750px;animation:ripple 5s ease-out 2.6s infinite}
+.gcourt .ripple.r2{animation-delay:5.1s}
+@keyframes ripple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(7)}}
+.gcourt .sheen{animation:sweep 7s ease-in-out 1s infinite}
+@keyframes sweep{0%{transform:translateX(0)}60%,100%{transform:translateX(4600px)}}
+.gcourt .ball{fill:var(--accent);filter:drop-shadow(0 0 14px var(--accent))}
+.gcourt .score{fill:none;stroke:var(--accent);stroke-width:8;opacity:0;transform-origin:2642px 750px;animation:score 5s ease-out infinite}
+@keyframes score{0%,68%{opacity:0;transform:scale(.6)}72%{opacity:1}100%{opacity:0;transform:scale(3.2)}}
+
+/* my team */
+.myteam{padding:clamp(18px,2.4vw,28px)}
+.myteam.skeleton{min-height:180px}
+.mthead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:12px;margin-bottom:16px}
+.mthead p{margin:6px 0 0}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
+@media(max-width:600px){.pick{min-height:52px;padding:6px 8px;font-size:13px;gap:8px}.pick .crest{width:34px;height:34px}}
+.pick{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font:600 14px Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.pick:hover{border-color:color-mix(in srgb,var(--club) 70%,var(--line));background:color-mix(in srgb,var(--club) 12%,var(--surface2));transform:translateY(-2px)}
+.pick[aria-pressed=true]{border-color:var(--accent)}
+.myteam.mine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:20px 32px;align-items:center;background:radial-gradient(600px 220px at 0% 0%,color-mix(in srgb,var(--club) 30%,transparent),transparent 70%),var(--surface)}
+.mtteam{display:flex;align-items:center;gap:16px}
+.mtteam .h2{margin-top:2px}
+.mtteam p{margin:2px 0 0}
+.mtstats{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr);gap:24px}
+.mtstats>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mtstats span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mtstats b{font-size:18px;font-weight:700}
+.mtstats>div:first-child b{font:800 40px/1 Archivo,sans-serif;font-stretch:condensed;color:var(--accent)}
+.mtstats small{color:var(--muted);font-size:13px}
+.mtstats .win{color:var(--good)}.mtstats .loss{color:var(--bad)}
+.mtactions{display:flex;flex-direction:column;gap:8px}
+@media(max-width:1100px){.myteam.mine{grid-template-columns:minmax(0,1fr)}.mtactions{flex-direction:row}}
+@media(max-width:600px){.mtstats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mtstats>div:first-child{grid-column:1/-1}}
+
+/* your team, highlighted everywhere */
+[data-code]{--hl:calc(var(--mine,0) * 1)}
+.mini li[data-code],.table tr[data-code]{background:color-mix(in srgb,var(--team,#3d7bff) calc(var(--mine,0) * 16%),transparent)}
+.gteam[data-code] a{color:color-mix(in srgb,var(--accent) calc(var(--mine,0) * 100%),currentColor)}
+.clubcard[data-code]{box-shadow:0 0 0 calc(var(--mine,0) * 2px) var(--accent)}
+.mineon{background:var(--accent)}
+
+/* scores */
+.stepper{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:20px}
+.roundsel select{min-height:40px;width:auto;min-width:220px;font-weight:600}
+.results.compact{grid-template-columns:minmax(0,1fr)}
+.game.soon .gmeta span:first-child{color:var(--blue)}
+.when{color:var(--ink)}
+.venue{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.gteam{grid-template-columns:auto minmax(0,1fr) auto}
+
+/* official crests sit on a soft light plate so dark logos stay readable */
+img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-radius:28%;padding:9%;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 4px 12px -4px rgba(0,0,0,.6)}
+.pbar span{transform:none}

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ClubMap from "@/components/ClubMap";
 import Crest from "@/components/Crest";
 import Results from "@/components/Results";
+import MakeMine from "@/components/MakeMine";
 import { allClubs, clubResults, findClub, roster } from "@/lib/league";
 
 export const dynamic = "force-dynamic";
@@ -30,7 +31,8 @@ export default async function ClubPage({ params }: { params: Promise<{ key: stri
             <span className="floaty"><Crest src={c.crest} club={cat} name={c.name} size={104} /></span>
             <div>
               <h1>{c.name}</h1>
-              <p className="lede">{[c.city, c.country].filter(Boolean).join(", ")}{cat ? ` · ${cat.league}` : ""}{c.arena ? ` · ${c.arena}` : ""}</p>
+              <p className="lede">{[c.city, c.country].filter(Boolean).join(", ")}{c.arena ? ` · ${c.arena}` : ""}</p>
+              <MakeMine team={{ key: c.key, code: c.code, color: cat ? (cat.colors[0] === "#ffffff" ? cat.colors[1] : cat.colors[0]) : "#3d7bff" }} />
             </div>
           </div>
         </div>

@@ -20,9 +20,9 @@ export default async function Standings() {
                 const c = crestFor(clubs, s.code, s.name);
                 const d = s.pf - s.pa;
                 return (
-                  <tr key={s.name} className={i < 6 ? "z1" : i < 10 ? "z2" : ""}>
+                  <tr key={s.name} className={i < 6 ? "z1" : i < 10 ? "z2" : ""} data-code={s.code ?? undefined}>
                     <td className="n">{i + 1}</td>
-                    <td><span className="cl"><Crest src={c?.crest} club={c?.catalog} name={s.name} size={24} />{c ? <Link href={`/clubs/${c.key}`}>{s.name}</Link> : s.name}</span></td>
+                    <td><span className="cl"><Crest src={c?.crest} club={c?.catalog} name={s.name} size={24} />{c ? <Link href={`/clubs/${c.key}`}>{c.name}</Link> : s.name}</span></td>
                     <td className="n opt">{s.played}</td><td className="n">{s.won}</td><td className="n">{s.lost}</td>
                     <td className="n"><span className="pct"><span className="pbar" aria-hidden="true"><span style={{ ["--w" as string]: `${(s.won / s.played) * 100}%` }} /></span>{(s.won / s.played).toFixed(3).replace(/^0/, "")}</span></td>
                     <td className="n opt">{s.pf}</td><td className="n opt">{s.pa}</td><td className="n">{d > 0 ? `+${d}` : d}</td>

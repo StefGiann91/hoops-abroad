@@ -25,6 +25,11 @@ function niceName(raw: string) {
   return s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase());
 }
 
+const KEEP: Record<string, string> = { ldlc: "LDLC", sap: "SAP", and: "and", of: "of", de: "de", del: "del" };
+const title = (s: string) => s && s === s.toUpperCase()
+  ? s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase()).replace(/\b\p{L}+\b/gu, (w) => KEEP[w.toLowerCase()] ?? w).replace(/^\p{Ll}/u, (c) => c.toUpperCase())
+  : s;
+
 function catalogFor(code: string, name: string) {
   const n = name.toLowerCase();
   return CLUBS.find((c) => c.elCode === code) ?? CLUBS.find((c) => c.aliases.some((a) => n.includes(a)));
@@ -53,11 +58,12 @@ export async function syncEuroLeague(season = defaultSeason(), parts = { clubs: 
            values ($1,$2,$3,$4,$5,$6,$7,$8, now())
            on conflict (code) do update set name=excluded.name, city=excluded.city, country=excluded.country,
              arena=excluded.arena, crest_url=excluded.crest_url, catalog_slug=excluded.catalog_slug, season=excluded.season, synced_at=now()`,
-          [code, name, str(c.city), str(c.country?.name, c.countryName, c.country), str(c.venue?.name, c.venueName, c.arena),
+          [code, name, title(str(c.city)), str(c.country?.name, c.countryName, c.country), str(c.venue?.name, c.venueName, c.arena),
            str(c.images?.crest, c.crest, c.logo, c.images?.logo), cat?.slug ?? null, season],
         );
         rep.clubs++;
       }
+      if (parts.clubs && codes.length) await q("delete from clubs where season <> '' and season <> $1 and logo_file_id is null", [season]);
     } catch (e) {
       rep.problems.push(`Clubs: ${(e as Error).message}`);
     }
@@ -98,21 +104,28 @@ export async function syncEuroLeague(season = defaultSeason(), parts = { clubs: 
         const home = g.local ?? g.home, away = g.road ?? g.away;
         const date = str(g.date, g.utcDate, g.startDate).slice(0, 10);
         if (!home || !away || !/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
-        const played = g.played === true || g.status === "result" || (home.score != null && Number(home.score) > 0);
+        const played = g.played === true || g.status === "result";
+        const tip = str(g.utcDate) || null;
+        const venue = str(g.venue?.name);
         const round = g.round != null ? `Round ${g.round}` : str(g.roundName);
         const phase = str(g.phaseType?.code, g.phaseType?.name, g.phase).toLowerCase();
         const stage = phase.includes("final four") || phase === "ff" ? "finalfour" : phase.includes("play-in") || phase === "pi" ? "playin" : phase.includes("playoff") || phase === "po" ? "playoffs" : "regular";
         await q(
-          `insert into results (ext_id, played_on, round, stage, home_name, away_name, home_code, away_code, home_score, away_score)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+          `insert into results (ext_id, played_on, round, stage, home_name, away_name, home_code, away_code, home_score, away_score, tip_at, venue)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
            on conflict (ext_id) do update set played_on=excluded.played_on, round=excluded.round, stage=excluded.stage,
-             home_score=excluded.home_score, away_score=excluded.away_score`,
+             home_name=excluded.home_name, away_name=excluded.away_name, home_score=excluded.home_score, away_score=excluded.away_score,
+             tip_at=excluded.tip_at, venue=excluded.venue`,
           [`${season}-${str(String(g.gameCode ?? g.code ?? g.id ?? "")) || `${date}-${str(home.club?.code, home.code)}-${str(away.club?.code, away.code)}`}`, date, round, stage,
            str(home.club?.name, home.name), str(away.club?.name, away.name), str(home.club?.code, home.code) || null, str(away.club?.code, away.code) || null,
-           played ? Number(home.score) : null, played ? Number(away.score) : null],
+           played ? Number(home.score) : null, played ? Number(away.score) : null, tip, title(venue)],
         );
         rep.results++;
       }
+      await q(`update clubs c set arena = v.venue from (
+          select distinct on (home_code) home_code, venue from results where venue <> '' and home_code is not null
+          group by home_code, venue order by home_code, count(*) desc) v
+        where c.code = v.home_code and c.arena = ''`);
     } catch (e) {
       rep.problems.push(`Results: ${(e as Error).message}`);
     }
@@ -121,4 +134,20 @@ export async function syncEuroLeague(season = defaultSeason(), parts = { clubs: 
   await q("insert into settings (key, value) values ('last_sync', $1) on conflict (key) do update set value = excluded.value",
     [JSON.stringify({ at: new Date().toISOString(), season, ...rep })]);
   return rep;
+}
+
+// Keeps the site filled without anyone pressing "Sync": the first page view after the data
+// is older than AUTO_MINUTES starts a sync in the background (one at a time per server).
+const AUTO_MINUTES = 20;
+let running: Promise<unknown> | null = null;
+let checkedAt = 0;
+export function autoSync() {
+  if (running || Date.now() - checkedAt < 60_000) return;
+  checkedAt = Date.now();
+  running = (async () => {
+    const row = (await q<{ value: string }>("select value from settings where key = 'last_sync'"))[0];
+    const at = row ? Date.parse(JSON.parse(row.value).at) : 0;
+    if (Date.now() - at < AUTO_MINUTES * 60_000) return;
+    await syncEuroLeague();
+  })().catch((e) => console.error("auto sync failed:", e)).finally(() => { running = null; });
 }

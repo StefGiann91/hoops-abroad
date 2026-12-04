@@ -2,16 +2,19 @@ import Link from "next/link";
 import type { ClubView, Result } from "@/lib/league";
 import { crestFor } from "@/lib/league";
 import Crest from "./Crest";
+import LocalTime from "./LocalTime";
 
 function day(d: string) {
   const [y, m, dd] = d.split("-").map(Number);
   return new Date(Date.UTC(y, m - 1, dd)).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
-export default function Results({ results, clubs, showDate = true }: { results: Result[]; clubs: ClubView[]; showDate?: boolean }) {
-  if (!results.length) return <p className="muted">No results yet.</p>;
+// Score cards. Finished games show the score and who won; upcoming games show the
+// tip-off in the visitor's time zone and the arena.
+export default function Results({ results, clubs, compact = false }: { results: Result[]; clubs: ClubView[]; compact?: boolean }) {
+  if (!results.length) return <p className="muted">No games here yet.</p>;
   return (
-    <div className="results">
+    <div className={compact ? "results compact" : "results"}>
       {results.map((r) => {
         const fin = r.home_score != null && r.away_score != null;
         const sides = [
@@ -20,21 +23,24 @@ export default function Results({ results, clubs, showDate = true }: { results: 
         ];
         const lead = fin ? Math.sign(r.home_score! - r.away_score!) : 0;
         return (
-          <article className="card game glow" key={r.id}>
-            <div className="gmeta"><span>{fin ? "Final" : "Upcoming"}</span>{showDate && <span>{day(r.played_on)}</span>}<span>{r.round}</span></div>
+          <article className={`card game${fin ? "" : " soon"}`} key={r.id}>
+            <div className="gmeta">
+              <span>{fin ? "Final" : "Upcoming"}</span>
+              {fin || !r.tip_at ? <span>{day(r.played_on)}</span> : <span className="when"><LocalTime iso={r.tip_at} /></span>}
+              {!compact && <span>{r.round}</span>}
+            </div>
             {sides.map((s) => {
               const club = crestFor(clubs, s.c, s.n);
               const won = fin && ((s.home && lead > 0) || (!s.home && lead < 0));
               return (
-                <div className={`gteam${fin && !won ? " lost" : ""}${won ? " won" : ""}`} key={String(s.home)}>
+                <div className={`gteam${fin && !won ? " lost" : ""}${won ? " won" : ""}`} key={String(s.home)} data-code={s.c ?? undefined}>
                   <Crest src={club?.crest} club={club?.catalog} name={s.n} size={28} />
-                  {club ? <Link href={`/clubs/${club.key}`}>{s.n}</Link> : <span>{s.n}</span>}
-                  {s.home && <small>Home</small>}
+                  {club ? <Link href={`/clubs/${club.key}`}>{club.name}</Link> : <span>{s.n}</span>}
                   <b>{s.s ?? ""}</b>
                 </div>
               );
             })}
-            {fin && <div className="margin" aria-hidden="true"><span style={{ ["--p" as string]: `${50 + Math.max(-45, Math.min(45, (r.home_score! - r.away_score!) * 2.2))}%` }} /></div>}
+            {!fin && r.venue && !compact && <p className="venue">{r.venue}</p>}
           </article>
         );
       })}

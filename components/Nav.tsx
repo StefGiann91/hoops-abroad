@@ -4,11 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  ["/updates", "Updates"],
-  ["/scores", "Results"],
+  ["/scores", "Scores"],
   ["/standings", "Standings"],
   ["/clubs", "Clubs"],
-  ["/history", "History"],
+  ["/updates", "Updates"],
   ["/start-here", "Guide"],
 ] as const;
 

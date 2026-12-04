@@ -29,7 +29,7 @@ export default function ClubBrowser({ clubs }: { clubs: ClubView[] }) {
           const t = c.catalog?.titles.length ?? 0;
           const col = c.catalog ? (c.catalog.colors[0] === "#ffffff" ? c.catalog.colors[1] : c.catalog.colors[0]) : "#3d7bff";
           return (
-            <Link key={c.key} href={`/clubs/${c.key}`} className="card clubcard glow tilt" style={{ ["--club" as string]: col }}>
+            <Link key={c.key} href={`/clubs/${c.key}`} className="card clubcard glow" style={{ ["--club" as string]: col }} data-code={c.code ?? undefined}>
               <Crest src={c.crest} club={c.catalog} name={c.name} size={52} />
               <div>
                 <h3>{c.name}</h3>

@@ -1,5 +1,5 @@
 // Read-side queries used by the public pages.
-import { CLUBS, type Club } from "./clubs";
+import { CLUBS, CRESTS, type Club } from "./clubs";
 import { hasDb, one, q } from "./db";
 
 export type ClubView = {
@@ -18,11 +18,12 @@ export type ClubView = {
 type ClubRow = { code: string; name: string; city: string; country: string; arena: string; crest_url: string; logo_file_id: number | null; catalog_slug: string | null };
 
 function view(row: ClubRow | undefined, cat: Club | undefined): ClubView {
-  const crest = row?.logo_file_id ? `/files/${row.logo_file_id}` : row?.crest_url || null;
+  const code = row?.code ?? cat?.elCode ?? "";
+  const crest = row?.logo_file_id ? `/files/${row.logo_file_id}` : row?.crest_url || CRESTS[code] || null;
   return {
     key: cat?.slug ?? row!.code.toLowerCase(),
     code: row?.code ?? cat?.elCode ?? null,
-    name: row?.name || cat!.name,
+    name: cat?.name || row!.name, // our plain name; the feed's includes sponsors
     city: row?.city || cat?.city || "",
     country: row?.country || cat?.country || "",
     arena: row?.arena || "",
@@ -58,19 +59,55 @@ export async function roster(code: string | null): Promise<Player[]> {
   } catch { return []; }
 }
 
-export type Result = { id: number; played_on: string; round: string; stage: string; home_name: string; away_name: string; home_code: string | null; away_code: string | null; home_score: number | null; away_score: number | null };
-const RES = "select id, to_char(played_on, 'YYYY-MM-DD') as played_on, round, stage, home_name, away_name, home_code, away_code, home_score, away_score from results";
+export type Result = { id: number; played_on: string; round: string; stage: string; home_name: string; away_name: string; home_code: string | null; away_code: string | null; home_score: number | null; away_score: number | null; tip_at: string | null; venue: string };
+const RES = `select id, to_char(played_on, 'YYYY-MM-DD') as played_on, round, stage, home_name, away_name, home_code, away_code, home_score, away_score,
+  to_char(tip_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as tip_at, venue from results`;
 
-export async function rounds(): Promise<{ round: string; first: string }[]> {
+export type Round = { round: string; first: string; games: number; played: number };
+// Rounds in calendar order, with how many of their games are finished.
+export async function rounds(): Promise<Round[]> {
   if (!hasDb()) return [];
   try {
-    return await q("select round, to_char(min(played_on), 'YYYY-MM-DD') as first from results group by round order by min(played_on) desc");
+    return await q<Round>(`select round, to_char(min(played_on), 'YYYY-MM-DD') as first, count(*)::int as games, count(home_score)::int as played
+      from results group by round order by min(played_on), round`);
   } catch { return []; }
+}
+
+// The round fans care about now: the first one that is not finished yet, or the last one.
+export function currentRound(all: Round[]): Round | undefined {
+  const live = all.find((r) => r.played < r.games);
+  if (!live) return all[all.length - 1];
+  // If nothing in it has been played and the previous round just ended, show the previous one first.
+  const i = all.indexOf(live);
+  return live.played === 0 && i > 0 ? all[i - 1] : live;
+}
+
+export async function upcomingGames(limit = 8): Promise<Result[]> {
+  if (!hasDb()) return [];
+  try { return await q<Result>(`${RES} where home_score is null and coalesce(tip_at, played_on + interval '1 day') > now() order by coalesce(tip_at, played_on), id limit $1`, [limit]); } catch { return []; }
+}
+
+// For the "my team" panel: each club's last result and next game.
+export type TeamGlance = { last: Result | null; next: Result | null };
+export async function teamGlances(): Promise<Record<string, TeamGlance>> {
+  if (!hasDb()) return {};
+  try {
+    const last = await q<Result & { code: string }>(`select distinct on (code) * from (
+        select r.*, unnest(array[r.home_code, r.away_code]) as code from (${RES} where home_score is not null) r) x
+      where code is not null order by code, played_on desc, id desc`);
+    const next = await q<Result & { code: string }>(`select distinct on (code) * from (
+        select r.*, unnest(array[r.home_code, r.away_code]) as code from (${RES} where home_score is null) r) x
+      where code is not null and coalesce(tip_at::timestamptz, played_on::date + interval '1 day') > now() order by code, coalesce(tip_at::timestamptz, played_on::date), id`);
+    const out: Record<string, TeamGlance> = {};
+    for (const r of last) (out[r.code] ??= { last: null, next: null }).last = r;
+    for (const r of next) (out[r.code] ??= { last: null, next: null }).next = r;
+    return out;
+  } catch (e) { console.error(e); return {}; }
 }
 
 export async function resultsForRound(round: string): Promise<Result[]> {
   if (!hasDb()) return [];
-  try { return await q<Result>(`${RES} where round = $1 order by played_on, id`, [round]); } catch { return []; }
+  try { return await q<Result>(`${RES} where round = $1 order by coalesce(tip_at, played_on), id`, [round]); } catch { return []; }
 }
 
 export async function latestResults(limit = 8): Promise<Result[]> {
