@@ -3,6 +3,7 @@
 // final score yet. When a game ends, its final score is saved straight away so the
 // standings update without waiting for the next full sync.
 import { hasDb, q } from "./db";
+import { syncStandings } from "./euroleague";
 
 const LIVE = process.env.EUROLEAGUE_LIVE || "https://live.euroleague.net";
 const FRESH_MS = 20_000;
@@ -74,7 +75,10 @@ async function build(): Promise<LiveReport> {
     const tipped = Date.parse(r.tip_at) <= Date.now();
     try {
       const g = readHeader(r.id, await header(season, code), tipped);
-      if (g.state === "final") await q("update results set home_score = $2, away_score = $3 where id = $1 and home_score is null", [r.id, g.home, g.away]);
+      if (g.state === "final") {
+        const saved = await q("update results set home_score = $2, away_score = $3 where id = $1 and home_score is null returning id", [r.id, g.home, g.away]);
+        if (saved.length) refreshTable(season);
+      }
       return g;
     } catch (e) {
       console.error("live feed failed for", r.ext_id, e);
@@ -84,6 +88,14 @@ async function build(): Promise<LiveReport> {
   const next = (await q<{ t: string }>(`select to_char(min(tip_at) at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') as t
     from results where home_score is null and tip_at > now() + interval '10 minutes'`))[0]?.t ?? null;
   return { games, next, at };
+}
+
+// After a game ends, update the official table now and again in a few minutes,
+// in case the league publishes its table a little after the final buzzer.
+function refreshTable(season: string) {
+  const run = () => syncStandings(season).catch((e) => console.error("standings refresh failed:", e));
+  run();
+  setTimeout(run, 5 * 60_000);
 }
 
 // For testing the badge without a real game on: LIVE_FAKE=1 makes every game in the

@@ -15,7 +15,7 @@ export default async function Standings() {
         {rows.length ? (
           <>
             <div><table className="table">
-              <thead><tr><th className="n">#</th><th>Club</th><th className="n opt">GP</th><th className="n">W</th><th className="n">L</th><th className="n">Win %</th><th className="n opt">PF</th><th className="n opt">PA</th><th className="n">Diff</th></tr></thead>
+              <thead><tr><th className="n">#</th><th>Club</th><th className="n opt">GP</th><th className="n">W</th><th className="n">L</th><th className="n opt">Win %</th><th className="n opt">PF</th><th className="n opt">PA</th><th className="n">Diff</th><th className="formh">Last 5</th></tr></thead>
               <tbody>{rows.map((s, i) => {
                 const c = crestFor(clubs, s.code, s.name);
                 const d = s.pf - s.pa;
@@ -24,14 +24,15 @@ export default async function Standings() {
                     <td className="n">{i + 1}</td>
                     <td><span className="cl"><Crest src={c?.crest} club={c?.catalog} name={s.name} size={24} />{c ? <Link href={`/clubs/${c.key}`}>{c.name}</Link> : s.name}</span></td>
                     <td className="n opt">{s.played}</td><td className="n">{s.won}</td><td className="n">{s.lost}</td>
-                    <td className="n"><span className="pct"><span className="pbar" aria-hidden="true"><span style={{ ["--w" as string]: `${(s.won / s.played) * 100}%` }} /></span>{(s.won / s.played).toFixed(3).replace(/^0/, "")}</span></td>
+                    <td className="n opt"><span className="pct"><span className="pbar" aria-hidden="true"><span style={{ ["--w" as string]: `${(s.won / s.played) * 100}%` }} /></span>{(s.won / s.played).toFixed(3).replace(/^0/, "")}</span></td>
                     <td className="n opt">{s.pf}</td><td className="n opt">{s.pa}</td><td className="n">{d > 0 ? `+${d}` : d}</td>
+                    <td><span className="form" aria-label={s.form?.length ? `Last ${s.form.length}: ${s.form.join(" ")}` : undefined}>{(s.form ?? []).map((f, j) => <i key={j} className={f === "W" ? "w" : "l"} title={f === "W" ? "Win" : "Loss"} />)}</span></td>
                   </tr>
                 );
               })}</tbody>
             </table></div>
             <p className="key"><span className="k z1" />Playoffs <span className="k z2" />Play-in</p>
-            <p className="muted small">Worked out from the regular-season results on this site. Ties are ordered by point difference here; the league uses head-to-head records.</p>
+            <p className="muted small">{rows[0]?.form ? "The official EuroLeague table, updated after every game. Teams level on wins are split by their head-to-head results, as the league does." : "Worked out from the results on this site until the official table loads."} Last 5 runs from oldest to most recent.</p>
           </>
         ) : <p className="muted">The table appears once results are posted.</p>}
       </div></section>

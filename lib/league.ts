@@ -123,9 +123,15 @@ export async function clubResults(code: string | null, name: string): Promise<Re
   } catch { return []; }
 }
 
-export type Standing = { name: string; code: string | null; played: number; won: number; lost: number; pf: number; pa: number };
+export type Standing = { name: string; code: string | null; played: number; won: number; lost: number; pf: number; pa: number; form?: string[] };
+// The official EuroLeague table when we have it; otherwise worked out from our results.
 export async function standings(): Promise<Standing[]> {
   if (!hasDb()) return [];
+  try {
+    const row = (await q<{ value: string }>("select value from settings where key = 'standings'"))[0];
+    const off = row ? (JSON.parse(row.value) as { teams?: Standing[] }) : null;
+    if (off?.teams?.length) return off.teams.map(({ name, code, played, won, lost, pf, pa, form }) => ({ name, code, played, won, lost, pf, pa, form }));
+  } catch (e) { console.error("official standings unreadable:", e); }
   try {
     const rows = await q<Result>(`${RES} where stage = 'regular' and home_score is not null and away_score is not null`);
     const t = new Map<string, Standing>();

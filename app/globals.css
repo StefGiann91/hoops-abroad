@@ -545,3 +545,9 @@ img.crest{background:radial-gradient(circle at 50% 35%,#ffffff,#dfe6f2);border-r
 .mtstats .livescore{display:inline-flex;align-items:center;gap:8px}
 @media (prefers-reduced-motion:reduce){.livetag i,.tick{animation:none}}
 .game.live .when{display:none}
+/* last-5 form dots */
+.form{display:inline-flex;gap:4px;vertical-align:middle}
+.form i{width:9px;height:9px;border-radius:50%;background:#ff5d6c;opacity:.85}
+.form i.w{background:#3ddc84;opacity:1}
+.formh{white-space:nowrap}
+@media(max-width:700px){.form{gap:3px}.form i{width:7px;height:7px}}

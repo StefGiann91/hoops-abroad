@@ -131,9 +131,34 @@ export async function syncEuroLeague(season = defaultSeason(), parts = { clubs: 
     }
   }
 
+  if (parts.results) {
+    try { await syncStandings(season); } catch (e) { rep.problems.push(`Standings: ${(e as Error).message}`); }
+  }
+
   await q("insert into settings (key, value) values ('last_sync', $1) on conflict (key) do update set value = excluded.value",
     [JSON.stringify({ at: new Date().toISOString(), season, ...rep })]);
   return rep;
+}
+
+// The official EuroLeague table (their tie-break rules, points and last-5 form), saved as
+// it stands after the latest round that has games played. Runs with every sync and again
+// whenever a live game ends.
+export type OfficialRow = { position: number; code: string; name: string; played: number; won: number; lost: number; pf: number; pa: number; form: string[] };
+export async function syncStandings(season = defaultSeason()) {
+  const r = (await q<{ n: number | null }>(`select max(substring(round from '\\d+')::int) as n from results
+    where stage = 'regular' and home_score is not null and ext_id like $1`, [`${season}-%`]))[0]?.n;
+  if (!r) return 0;
+  const data = await get(`/v3/competitions/E/seasons/${season}/rounds/${r}/basicstandings`);
+  const teams: OfficialRow[] = list(data?.teams ?? data).map((t: any) => ({
+    position: Number(t.position), code: str(t.club?.code), name: str(t.club?.name),
+    played: Number(t.gamesPlayed) || 0, won: Number(t.gamesWon) || 0, lost: Number(t.gamesLost) || 0,
+    pf: Number(t.pointsFor) || 0, pa: Number(t.pointsAgainst) || 0,
+    form: Array.isArray(t.last5Form) ? t.last5Form.map(String) : [],
+  })).filter((t: OfficialRow) => t.code && t.position).sort((a: OfficialRow, b: OfficialRow) => a.position - b.position);
+  if (!teams.length) throw new Error(`no official table for round ${r}`);
+  await q("insert into settings (key, value) values ('standings', $1) on conflict (key) do update set value = excluded.value",
+    [JSON.stringify({ season, round: r, at: new Date().toISOString(), teams })]);
+  return teams.length;
 }
 
 // Keeps the site filled without anyone pressing "Sync": the first page view after the data
