@@ -5,7 +5,7 @@ import type { Club } from "@/lib/clubs";
 export default function Crest({ src, club, name, size = 40 }: { src?: string | null; club?: Club; name?: string; size?: number }) {
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img className="crest" src={src} alt="" width={size} height={size} loading="lazy" />;
+    return <img className="crest" src={src} alt="" width={size} height={size} loading="lazy" style={{ ["--cp" as string]: `${Math.max(2, Math.round(size * 0.12))}px` }} />;
   }
   const code = club?.short ?? (name ?? "?").replace(/[^A-Za-zÀ-ž]/g, "").slice(0, 3).toUpperCase();
   return (

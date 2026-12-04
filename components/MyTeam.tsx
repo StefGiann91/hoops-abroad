@@ -11,7 +11,7 @@ type Rank = { rank: number; won: number; lost: number };
 
 function Crest({ t, size }: { t: TeamLite; size: number }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return t.crest ? <img src={t.crest} alt="" width={size} height={size} className="crest" /> : <span className="crest badge" style={{ width: size, height: size, borderColor: t.color, fontSize: size * 0.3 }}>{t.short}</span>;
+  return t.crest ? <img src={t.crest} alt="" width={size} height={size} className="crest" style={{ ["--cp" as string]: `${Math.max(2, Math.round(size * 0.12))}px` }} /> : <span className="crest badge" style={{ width: size, height: size, borderColor: t.color, fontSize: size * 0.3 }}>{t.short}</span>;
 }
 
 export default function MyTeam({ teams, glances, ranks }: { teams: TeamLite[]; glances: Record<string, Glance>; ranks: Record<string, Rank> }) {
