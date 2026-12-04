@@ -182,6 +182,11 @@ export default function GlassCourt({ teams }: { teams: FloorTeam[] }) {
                 <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
               </filter>
               <filter id="gc-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30" /></filter>
+              <radialGradient id="gc-gap">
+                <stop offset="0" stopColor="#04070f" stopOpacity="1" />
+                <stop offset=".45" stopColor="#04070f" stopOpacity=".96" />
+                <stop offset="1" stopColor="#04070f" stopOpacity="0" />
+              </radialGradient>
               <path id="gc-top" d="M-790 750 V30 A720 720 0 0 1 -70 -690 H2870 A720 720 0 0 1 3590 30 V750" />
               <path id="gc-bottom" d="M-790 750 V1470 A720 720 0 0 0 -70 2190 H2870 A720 720 0 0 0 3590 1470 V750" />
               <clipPath id="gc-clip"><rect x="-140" y="-140" width="3080" height="1780" rx="40" /></clipPath>
@@ -231,13 +236,10 @@ export default function GlassCourt({ teams }: { teams: FloorTeam[] }) {
                   );
                 })}
               </g>
-            {/* a crest badge on each short side, where the two halves of the ribbon meet */}
-              {[{ x: -790, t: a }, { x: 3590, t: b ?? a }].map(({ x, t }) => (
-                <g key={x} className="ringbadge">
-                  <circle cx={x} cy={CY} r="170" className={t === a ? "disc" : "disc away"} />
-                  {t.crest && <image key={t.key} href={t.crest} x={x - 115} y={CY - 115} width="230" height="230" preserveAspectRatio="xMidYMid meet" />}
-                </g>
-              ))}
+            {/* the two halves of the ribbon meet at the middle of each short side: the names fade
+                  out and back in there, so the change of direction is not abrupt */}
+              <ellipse cx="-790" cy={CY} rx="150" ry="300" fill="url(#gc-gap)" />
+              <ellipse cx="3590" cy={CY} rx="150" ry="300" fill="url(#gc-gap)" />
             </g>
             <rect x="-1030" y="-930" width="4860" height="3360" rx="950" className="lights" filter="url(#gc-glow)" />
 
