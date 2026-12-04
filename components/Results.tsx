@@ -3,6 +3,7 @@ import type { ClubView, Result } from "@/lib/league";
 import { crestFor } from "@/lib/league";
 import Crest from "./Crest";
 import LocalTime from "./LocalTime";
+import { GameCard, LiveLabel, LiveScore } from "./LiveParts";
 
 function day(d: string) {
   const [y, m, dd] = d.split("-").map(Number);
@@ -10,7 +11,8 @@ function day(d: string) {
 }
 
 // Score cards. Finished games show the score and who won; upcoming games show the
-// tip-off in the visitor's time zone and the arena.
+// tip-off in the visitor's time zone and the arena; games on right now show a LIVE
+// badge with the score, quarter and clock, updated every 30 seconds.
 export default function Results({ results, clubs, compact = false }: { results: Result[]; clubs: ClubView[]; compact?: boolean }) {
   if (!results.length) return <p className="muted">No games here yet.</p>;
   return (
@@ -23,9 +25,9 @@ export default function Results({ results, clubs, compact = false }: { results: 
         ];
         const lead = fin ? Math.sign(r.home_score! - r.away_score!) : 0;
         return (
-          <article className={`card game${fin ? "" : " soon"}`} key={r.id}>
+          <GameCard id={r.id} className={`card game${fin ? "" : " soon"}`} key={r.id}>
             <div className="gmeta">
-              <span>{fin ? "Final" : "Upcoming"}</span>
+              {fin ? <span>Final</span> : <LiveLabel id={r.id}><span>Upcoming</span></LiveLabel>}
               {fin || !r.tip_at ? <span>{day(r.played_on)}</span> : <span className="when"><LocalTime iso={r.tip_at} /></span>}
               {!compact && <span>{r.round}</span>}
             </div>
@@ -36,12 +38,12 @@ export default function Results({ results, clubs, compact = false }: { results: 
                 <div className={`gteam${fin && !won ? " lost" : ""}${won ? " won" : ""}`} key={String(s.home)} data-code={s.c ?? undefined}>
                   <Crest src={club?.crest} club={club?.catalog} name={s.n} size={28} />
                   {club ? <Link href={`/clubs/${club.key}`}>{club.name}</Link> : <span>{s.n}</span>}
-                  <b>{s.s ?? ""}</b>
+                  {fin ? <b>{s.s}</b> : <LiveScore id={r.id} side={s.home ? "home" : "away"}><b /></LiveScore>}
                 </div>
               );
             })}
             {!fin && r.venue && !compact && <p className="venue">{r.venue}</p>}
-          </article>
+          </GameCard>
         );
       })}
     </div>

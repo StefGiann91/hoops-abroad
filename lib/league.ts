@@ -82,9 +82,10 @@ export function currentRound(all: Round[]): Round | undefined {
   return live.played === 0 && i > 0 ? all[i - 1] : live;
 }
 
+// Includes games on right now (tipped off, no final score yet), so they show as live.
 export async function upcomingGames(limit = 8): Promise<Result[]> {
   if (!hasDb()) return [];
-  try { return await q<Result>(`${RES} where home_score is null and coalesce(tip_at, played_on + interval '1 day') > now() order by coalesce(tip_at, played_on), id limit $1`, [limit]); } catch { return []; }
+  try { return await q<Result>(`${RES} where home_score is null and coalesce(tip_at + interval '4 hours', played_on + interval '1 day') > now() order by coalesce(tip_at, played_on), id limit $1`, [limit]); } catch { return []; }
 }
 
 // For the "my team" panel: each club's last result and next game.
@@ -97,7 +98,7 @@ export async function teamGlances(): Promise<Record<string, TeamGlance>> {
       where code is not null order by code, played_on desc, id desc`);
     const next = await q<Result & { code: string }>(`select distinct on (code) * from (
         select r.*, unnest(array[r.home_code, r.away_code]) as code from (${RES} where home_score is null) r) x
-      where code is not null and coalesce(tip_at::timestamptz, played_on::date + interval '1 day') > now() order by code, coalesce(tip_at::timestamptz, played_on::date), id`);
+      where code is not null and coalesce(tip_at::timestamptz + interval '4 hours', played_on::date + interval '1 day') > now() order by code, coalesce(tip_at::timestamptz, played_on::date), id`);
     const out: Record<string, TeamGlance> = {};
     for (const r of last) (out[r.code] ??= { last: null, next: null }).last = r;
     for (const r of next) (out[r.code] ??= { last: null, next: null }).next = r;

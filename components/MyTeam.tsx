@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Result } from "@/lib/league";
 import LocalTime from "./LocalTime";
+import { useLive } from "./live";
 import { readTeam, saveTeam, type SavedTeam } from "./TeamHighlight";
 
 export type TeamLite = { key: string; code: string | null; name: string; place: string; crest: string | null; color: string; short: string };
@@ -22,7 +23,6 @@ export default function MyTeam({ teams, glances, ranks }: { teams: TeamLite[]; g
 
   const team = saved ? teams.find((t) => t.key === saved.key) : undefined;
   const pick = (t: TeamLite) => { const s = { key: t.key, code: t.code, color: t.color }; saveTeam(s); setSaved(s); setPicking(false); };
-  const nameOf = (code: string | null, fallback: string) => teams.find((t) => t.code === code)?.name ?? fallback;
 
   if (!ready) return <div className="myteam card skeleton" aria-hidden="true" />;
 
@@ -44,9 +44,15 @@ export default function MyTeam({ teams, glances, ranks }: { teams: TeamLite[]; g
     );
   }
 
+  return <TeamCard team={team} teams={teams} glances={glances} ranks={ranks} onChange={() => setPicking(true)} />;
+}
+
+function TeamCard({ team, teams, glances, ranks, onChange }: { team: TeamLite; teams: TeamLite[]; glances: Record<string, Glance>; ranks: Record<string, Rank>; onChange: () => void }) {
+  const nameOf = (code: string | null, fallback: string) => teams.find((t) => t.code === code)?.name ?? fallback;
   const g = team.code ? glances[team.code] : undefined;
   const r = team.code ? ranks[team.code] : undefined;
   const last = g?.last, next = g?.next;
+  const live = useLive(next?.id);
   const lastLine = last && (() => {
     const home = last.home_code === team.code;
     const us = home ? last.home_score! : last.away_score!, them = home ? last.away_score! : last.home_score!;
@@ -56,6 +62,10 @@ export default function MyTeam({ teams, glances, ranks }: { teams: TeamLite[]; g
   const nextLine = next && (() => {
     const home = next.home_code === team.code;
     const opp = home ? nameOf(next.away_code, next.away_name) : nameOf(next.home_code, next.home_name);
+    if (live?.state === "live" || live?.state === "final") {
+      const us = home ? live.home : live.away, them = home ? live.away : live.home;
+      return <><b className={live.state === "live" ? "livescore" : us! > them! ? "win" : "loss"}>{live.state === "live" ? <span className="livetag"><i />Live</span> : us! > them! ? "W " : "L "}{us}–{them}</b> {home ? "vs" : "at"} {opp}<small>{live.label}</small></>;
+    }
     return <><b>{home ? "vs" : "at"} {opp}</b><small>{next.tip_at ? <LocalTime iso={next.tip_at} /> : next.played_on} · {next.round}</small></>;
   })();
 
@@ -72,11 +82,11 @@ export default function MyTeam({ teams, glances, ranks }: { teams: TeamLite[]; g
       <div className="mtstats">
         <div><span>Place</span><b>{r ? ordinal(r.rank) : "–"}</b><small>{r ? `${r.won}–${r.lost}` : "No games yet"}</small></div>
         <div><span>Last game</span>{lastLine ?? <small>No result yet</small>}</div>
-        <div><span>Next game</span>{nextLine ?? <small>No game scheduled</small>}</div>
+        <div><span>{live?.state === "live" ? "Playing now" : "Next game"}</span>{nextLine ?? <small>No game scheduled</small>}</div>
       </div>
       <div className="mtactions">
         <Link className="btn small" href={`/clubs/${team.key}`}>Team page</Link>
-        <button type="button" className="btn ghost small" onClick={() => setPicking(true)}>Change team</button>
+        <button type="button" className="btn ghost small" onClick={onChange}>Change team</button>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import CommandK from "@/components/CommandK";
 import Footer from "@/components/Footer";
+import { LiveRefresher } from "@/components/LiveParts";
 import Motion from "@/components/Motion";
 import TeamHighlight from "@/components/TeamHighlight";
 import { autoSync } from "@/lib/euroleague";
@@ -47,6 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer />
         <CommandK clubs={quick} />
         <Motion />
+        <LiveRefresher />
         <TeamHighlight />
       </body>
     </html>
