@@ -11,6 +11,8 @@ const LIVE_MS = 30_000;
 const IDLE_MAX_MS = 10 * 60_000;
 
 let games = new Map<number, LiveGame>();
+let liveList: LiveGame[] = [];
+const NONE: LiveGame[] = [];
 const listeners = new Set<() => void>();
 let timer: ReturnType<typeof setTimeout> | null = null;
 let started = false;
@@ -37,6 +39,7 @@ async function poll() {
     // Keep a finished game on screen as "Final" until the page refreshes with the saved score.
     for (const [id, old] of games) if (!nextMap.has(id) && old.state !== "pre") nextMap.set(id, { ...old, state: "final", label: "Final" });
     games = nextMap;
+    liveList = [...nextMap.values()].filter((g) => g.state === "live");
     listeners.forEach((l) => l());
     if (ended) window.dispatchEvent(new Event("live-final"));
     if (r.games.length) schedule(LIVE_MS);
@@ -64,4 +67,9 @@ function subscribe(fn: () => void) {
 
 export function useLive(id: number | null | undefined): LiveGame | undefined {
   return useSyncExternalStore(subscribe, () => (id == null ? undefined : games.get(id)), () => undefined);
+}
+
+// Every game in progress right now (for the arena's live mode).
+export function useLiveGames(): LiveGame[] {
+  return useSyncExternalStore(subscribe, () => liveList, () => NONE);
 }

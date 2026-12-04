@@ -24,8 +24,22 @@ export default async function Home() {
   const round = currentRound(all);
   const games = round ? await resultsForRound(round.round) : [];
   const teams: TeamLite[] = clubs.map((c) => ({ key: c.key, code: c.code, name: c.name, place: [c.city, c.country].filter(Boolean).join(", "), crest: c.crest, color: colorOf(c), short: c.catalog?.short ?? (c.code ?? "").slice(0, 3) }));
-  const floor: FloorTeam[] = clubs.map((c) => { const [a, b] = floorColors(c.catalog?.colors); return { key: c.key, name: c.name, crest: c.crest, c1: a, c2: b }; });
   const ranks = Object.fromEntries(table.map((s, i) => [s.code ?? s.name, { rank: i + 1, won: s.won, lost: s.lost }]));
+  const formOf = Object.fromEntries(table.map((s) => [s.code ?? s.name, s.form ?? []]));
+  // Everything the arena shows for each club: colours, crest, place, form and next game.
+  const floor: FloorTeam[] = clubs.map((c) => {
+    const [a, b] = floorColors(c.catalog?.colors);
+    const r = c.code ? ranks[c.code] : undefined;
+    const n = c.code ? glances[c.code]?.next : null;
+    const home = n ? n.home_code === c.code : false;
+    const oppCode = n ? (home ? n.away_code : n.home_code) : null;
+    const opp = oppCode ? clubs.find((x) => x.code === oppCode) : undefined;
+    return {
+      key: c.key, code: c.code, name: c.name, crest: c.crest, c1: a, c2: b,
+      rank: r?.rank, won: r?.won, lost: r?.lost, form: c.code ? formOf[c.code] : [],
+      next: n ? { id: n.id, home, opp: opp?.name ?? (home ? n.away_name : n.home_name), oppKey: opp?.key ?? null, tip: n.tip_at } : null,
+    };
+  });
 
   return (
     <>
