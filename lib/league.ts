@@ -146,16 +146,54 @@ export async function standings(): Promise<Standing[]> {
   } catch { return []; }
 }
 
-export type Post = { id: number; slug: string; title: string; round: string; summary: string; body: string; published: boolean; published_at: string | null; created_at: string };
-export async function publishedPosts(limit = 50): Promise<Post[]> {
+// Blog posts. A "report" is a write-up of one game (linked to it); an "update" is a weekly round-up.
+export type PostKind = "report" | "update";
+export type Post = {
+  id: number; slug: string; title: string; kind: PostKind; game_id: number | null; round: string; summary: string; body: string;
+  published: boolean; published_at: string | null; created_at: string; author: string | null; cover: number | null;
+};
+const POST = `select p.id, p.slug, p.title, p.kind, p.game_id, p.round, p.summary, p.body, p.published, p.published_at, p.created_at,
+  nullif(u.name, '') as author,
+  (select f.id from files f where f.post_id = p.id and f.mime like 'image/%' order by f.id limit 1) as cover
+  from posts p left join users u on u.id = p.author_id`;
+
+export async function publishedPosts(limit = 50, kind?: PostKind): Promise<Post[]> {
   if (!hasDb()) return [];
-  try { return await q<Post>("select * from posts where published order by coalesce(published_at, created_at) desc limit $1", [limit]); } catch { return []; }
+  try {
+    return await q<Post>(`${POST} where p.published and ($2::text is null or p.kind = $2) order by coalesce(p.published_at, p.created_at) desc, p.id desc limit $1`, [limit, kind ?? null]);
+  } catch (e) { console.error(e); return []; }
 }
 export async function postBySlug(slug: string) {
   if (!hasDb()) return undefined;
-  try { return await one<Post>("select * from posts where slug = $1 and published", [slug]); } catch { return undefined; }
+  try { return await one<Post>(`${POST} where p.slug = $1 and p.published`, [slug]); } catch { return undefined; }
 }
+
+// The games a set of posts are about, by game id.
+export async function gamesByIds(ids: (number | null)[]): Promise<Record<number, Result>> {
+  const want = [...new Set(ids.filter((x): x is number => x != null))];
+  if (!want.length || !hasDb()) return {};
+  try { return Object.fromEntries((await q<Result>(`${RES} where id = any($1::int[])`, [want])).map((r) => [r.id, r])); } catch { return {}; }
+}
+
+// Published game reports, as game id -> post slug, for the "Read the report" link on score cards.
+export async function reportLinks(): Promise<Record<number, string>> {
+  if (!hasDb()) return {};
+  try {
+    const rows = await q<{ game_id: number; slug: string }>("select game_id, slug from posts where published and kind = 'report' and game_id is not null order by coalesce(published_at, created_at)");
+    return Object.fromEntries(rows.map((r) => [r.game_id, r.slug]));
+  } catch { return {}; }
+}
+
+// Games an admin can write a report about: finished ones and any that have tipped off, newest first.
+export async function reportableGames(limit = 60): Promise<Result[]> {
+  if (!hasDb()) return [];
+  try { return await q<Result>(`${RES} where home_score is not null or tip_at < now() order by coalesce(tip_at, played_on) desc, id desc limit $1`, [limit]); } catch { return []; }
+}
+
+export const readingMinutes = (body: string) => Math.max(1, Math.round(body.trim().split(/\s+/).length / 220));
+
 export type FileRow = { id: number; name: string; mime: string; size: number };
+
 export async function postFiles(postId: number): Promise<FileRow[]> {
   return q<FileRow>("select id, name, mime, size from files where post_id = $1 order by id", [postId]);
 }

@@ -13,7 +13,7 @@ function day(d: string) {
 // Score cards. Finished games show the score and who won; upcoming games show the
 // tip-off in the visitor's time zone and the arena; games on right now show a LIVE
 // badge with the score, quarter and clock, updated every 30 seconds.
-export default function Results({ results, clubs, compact = false }: { results: Result[]; clubs: ClubView[]; compact?: boolean }) {
+export default function Results({ results, clubs, compact = false, reports = {} }: { results: Result[]; clubs: ClubView[]; compact?: boolean; reports?: Record<number, string> }) {
   if (!results.length) return <p className="muted">No games here yet.</p>;
   return (
     <div className={compact ? "results compact" : "results"}>
@@ -43,6 +43,7 @@ export default function Results({ results, clubs, compact = false }: { results: 
               );
             })}
             {!fin && r.venue && !compact && <p className="venue">{r.venue}</p>}
+            {reports[r.id] && <Link className="rlink" href={`/blog/${reports[r.id]}`}>Read the game report →</Link>}
           </GameCard>
         );
       })}

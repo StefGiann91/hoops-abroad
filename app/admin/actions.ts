@@ -13,7 +13,7 @@ const TYPES = /^(image\/(png|jpeg|gif|webp|svg\+xml)|application\/pdf|text\/(pla
 const clean = (v: FormDataEntryValue | null) => String(v ?? "").trim();
 
 function slugify(s: string) {
-  return s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) || "update";
+  return s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70) || "post";
 }
 
 async function saveFiles(files: File[], postId: number | null, userId: number) {
@@ -34,23 +34,26 @@ export async function savePost(_: AdminState, fd: FormData): Promise<AdminState>
   const me = await requireAdmin();
   const id = Number(fd.get("id")) || null;
   const title = clean(fd.get("title")).slice(0, 160);
-  if (!title) return { error: "Give the update a title." };
+  if (!title) return { error: "Give the post a title." };
+  const kind = clean(fd.get("kind")) === "update" ? "update" : "report";
+  const wantGame = kind === "report" ? Number(fd.get("game_id")) || null : null;
   const round = clean(fd.get("round")).slice(0, 60);
   const summary = clean(fd.get("summary")).slice(0, 400);
   const body = String(fd.get("body") ?? "").slice(0, 100000);
   const published = !!fd.get("published");
   let postId = id;
   try {
+    const gameId = wantGame && (await one("select 1 from results where id = $1", [wantGame])) ? wantGame : null;
     if (id) {
-      await q(`update posts set title=$1, round=$2, summary=$3, body=$4, published=$5, updated_at=now(),
+      await q(`update posts set title=$1, round=$2, summary=$3, body=$4, published=$5, kind=$7, game_id=$8, updated_at=now(),
                published_at = case when $5 and published_at is null then now() else published_at end where id=$6`,
-        [title, round, summary, body, published, id]);
+        [title, round, summary, body, published, id, kind, gameId]);
     } else {
       let slug = slugify(title);
       if (await one("select 1 from posts where slug = $1", [slug])) slug = `${slug}-${Date.now().toString(36)}`;
       const r = await one<{ id: number }>(
-        "insert into posts (slug, title, round, summary, body, published, author_id, published_at) values ($1,$2,$3,$4,$5,$6,$7, case when $6 then now() end) returning id",
-        [slug, title, round, summary, body, published, me.id]);
+        "insert into posts (slug, title, round, summary, body, published, author_id, published_at, kind, game_id) values ($1,$2,$3,$4,$5,$6,$7, case when $6 then now() end, $8, $9) returning id",
+        [slug, title, round, summary, body, published, me.id, kind, gameId]);
       postId = r!.id;
     }
     await saveFiles(fd.getAll("files") as File[], postId, me.id);

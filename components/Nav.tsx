@@ -7,7 +7,7 @@ const LINKS = [
   ["/scores", "Scores"],
   ["/standings", "Standings"],
   ["/clubs", "Clubs"],
-  ["/updates", "Updates"],
+  ["/blog", "Blog"],
   ["/start-here", "Guide"],
 ] as const;
 

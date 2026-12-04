@@ -78,6 +78,9 @@ create table if not exists results (
 create index if not exists results_played_on on results(played_on);
 alter table results add column if not exists tip_at timestamptz;
 alter table results add column if not exists venue text not null default '';
+alter table posts add column if not exists kind text not null default 'update';
+alter table posts add column if not exists game_id int references results(id) on delete set null;
+create index if not exists posts_game on posts(game_id);
 create table if not exists clubs (
   code text primary key,
   name text not null,

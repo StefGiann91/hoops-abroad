@@ -2,8 +2,9 @@ import Link from "next/link";
 import Crest from "@/components/Crest";
 import GlassCourt, { type FloorTeam } from "@/components/GlassCourt";
 import MyTeam, { type TeamLite } from "@/components/MyTeam";
+import PostCard from "@/components/PostCard";
 import Results from "@/components/Results";
-import { allClubs, crestFor, currentRound, publishedPosts, resultsForRound, rounds, standings, teamGlances, upcomingGames } from "@/lib/league";
+import { allClubs, crestFor, currentRound, gamesByIds, publishedPosts, reportLinks, resultsForRound, rounds, standings, teamGlances, upcomingGames } from "@/lib/league";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,8 @@ function floorColors(colors?: [string, string]): [string, string] {
 }
 
 export default async function Home() {
-  const [clubs, all, table, posts, glances, upcoming] = await Promise.all([allClubs(), rounds(), standings(), publishedPosts(3), teamGlances(), upcomingGames(6)]);
+  const [clubs, all, table, posts, glances, upcoming, reports] = await Promise.all([allClubs(), rounds(), standings(), publishedPosts(3), teamGlances(), upcomingGames(6), reportLinks()]);
+  const postGames = await gamesByIds(posts.map((p) => p.game_id));
   const round = currentRound(all);
   const games = round ? await resultsForRound(round.round) : [];
   const teams: TeamLite[] = clubs.map((c) => ({ key: c.key, code: c.code, name: c.name, place: [c.city, c.country].filter(Boolean).join(", "), crest: c.crest, color: colorOf(c), short: c.catalog?.short ?? (c.code ?? "").slice(0, 3) }));
@@ -49,7 +51,7 @@ export default async function Home() {
             <h1 className="headline">
               {["The", "best", "basketball", "you\u2019re", "not", "watching."].map((w, i) => <span key={w}><span className={i > 2 ? "w grad" : "w"} style={{ ["--i" as string]: i }}>{w}</span>{i < 5 ? " " : ""}</span>)}
             </h1>
-            <p className="lede">The EuroLeague, explained for American fans. Scores, clubs and the players headed to the NBA.</p>
+            <p className="lede">The EuroLeague explained for hoop fans, by hoop fans who&apos;ve followed it for 25+ years.</p>
             {/* No podcast page yet: until there is one, the podcast button takes people to the email signup. */}
             <div className="btns"><Link className="btn" href="#scores">Catch up fast</Link><Link className="btn ghost" href="#signup">Listen to the podcast</Link></div>
             <Link href="/watch" className="tipoff"><span>Most games tip off</span> <b>19:00–21:00 CET</b> <span>=</span> <b>1–3 PM ET</b> <span className="arr">→</span></Link>
@@ -62,7 +64,7 @@ export default async function Home() {
 
       <section className="band tight" id="scores"><div className="wrap">
         <div className="headrow"><h2 className="h2">{round ? round.round : "Scores"}</h2><Link className="more" href="/scores">All rounds →</Link></div>
-        <Results results={games} clubs={clubs} />
+        <Results results={games} clubs={clubs} reports={reports} />
       </div></section>
 
       <section className="band alt"><div className="wrap split">
@@ -85,8 +87,8 @@ export default async function Home() {
 
       {posts.length > 0 && (
         <section className="band"><div className="wrap">
-          <div className="headrow"><h2 className="h2">From the team</h2><Link className="more" href="/updates">All updates →</Link></div>
-          <div className="posts">{posts.map((p) => <Link key={p.id} href={`/updates/${p.slug}`} className="card post"><span className="kicker">{p.round || "Update"}</span><b>{p.title}</b>{p.summary && <span className="muted">{p.summary}</span>}</Link>)}</div>
+          <div className="headrow"><h2 className="h2">From the blog</h2><Link className="more" href="/blog">All posts →</Link></div>
+          <div className="posts">{posts.map((p) => <PostCard key={p.id} post={p} game={p.game_id ? postGames[p.game_id] : undefined} clubs={clubs} />)}</div>
         </div></section>
       )}
     </>

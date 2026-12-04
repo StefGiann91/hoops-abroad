@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 export type QuickClub = { key: string; name: string; place: string; short: string; color: string; crest: string | null };
 
 const PAGES = [
-  { href: "/updates", name: "Weekly updates", hint: "Write-ups and files from each round" },
+  { href: "/blog", name: "Blog", hint: "Game reports and weekly round-ups" },
   { href: "/scores", name: "Results", hint: "Every score, round by round" },
   { href: "/standings", name: "Standings", hint: "Who is in the playoff places" },
   { href: "/clubs", name: "All clubs", hint: "Map, rosters and history" },

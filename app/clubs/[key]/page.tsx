@@ -5,7 +5,7 @@ import ClubMap from "@/components/ClubMap";
 import Crest from "@/components/Crest";
 import Results from "@/components/Results";
 import MakeMine from "@/components/MakeMine";
-import { allClubs, clubResults, findClub, roster } from "@/lib/league";
+import { allClubs, clubResults, findClub, reportLinks, roster } from "@/lib/league";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ key: stri
 export default async function ClubPage({ params }: { params: Promise<{ key: string }> }) {
   const c = await findClub((await params).key);
   if (!c) notFound();
-  const [clubs, players, results] = await Promise.all([allClubs(), roster(c.code), clubResults(c.code, c.name)]);
+  const [clubs, players, results, reports] = await Promise.all([allClubs(), roster(c.code), clubResults(c.code, c.name), reportLinks()]);
   const cat = c.catalog;
   const rivals = (cat?.rivals ?? []).map((r) => clubs.find((x) => x.key === r)).filter((x) => !!x);
   const pins = clubs.filter((x) => x.lat != null).map((x) => ({ key: x.key, name: x.name, lat: x.lat!, lon: x.lon!, crest: x.crest }));
@@ -66,7 +66,7 @@ export default async function ClubPage({ params }: { params: Promise<{ key: stri
           ) : <p className="muted">The roster appears after the next sync with the EuroLeague.</p>}
 
           <h2 className="h2 sec">Recent results</h2>
-          <Results results={results} clubs={clubs} />
+          <Results results={results} clubs={clubs} reports={reports} />
         </div>
 
         <aside className="side">

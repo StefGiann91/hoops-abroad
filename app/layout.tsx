@@ -14,7 +14,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://hoopsabroad.com"),
   title: { default: "Hoops Abroad", template: "%s · Hoops Abroad" },
-  description: "European basketball for American fans: EuroLeague results, standings, clubs, rosters, history and weekly updates.",
+  description: "European basketball for American fans: EuroLeague results, standings, clubs, rosters, history and game reports.",
   icons: { icon: "/favicon.svg" },
   openGraph: { siteName: "Hoops Abroad", type: "website", url: "https://hoopsabroad.com", images: [{ url: "/img/og.jpg", width: 1200, height: 630 }] },
 };

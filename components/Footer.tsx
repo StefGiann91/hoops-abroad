@@ -12,7 +12,7 @@ export default function Footer() {
         </div>
         <div>
           <b>Follow</b>
-          <ul><li><Link href="/updates">Weekly updates</Link></li><li><Link href="/scores">Results</Link></li><li><Link href="/standings">Standings</Link></li><li><Link href="/clubs">Clubs</Link></li></ul>
+          <ul><li><Link href="/blog">Blog</Link></li><li><Link href="/scores">Results</Link></li><li><Link href="/standings">Standings</Link></li><li><Link href="/clubs">Clubs</Link></li></ul>
         </div>
         <div>
           <b>Learn</b>
