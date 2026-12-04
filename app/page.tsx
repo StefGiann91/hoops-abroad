@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Crest from "@/components/Crest";
-import GlassCourt from "@/components/GlassCourt";
+import GlassCourt, { type FloorTeam } from "@/components/GlassCourt";
 import MyTeam, { type TeamLite } from "@/components/MyTeam";
 import Results from "@/components/Results";
 import { allClubs, crestFor, currentRound, publishedPosts, resultsForRound, rounds, standings, teamGlances, upcomingGames } from "@/lib/league";
@@ -9,11 +9,22 @@ export const dynamic = "force-dynamic";
 
 const colorOf = (c: { catalog?: { colors: [string, string] } }) => c.catalog ? (c.catalog.colors[0] === "#ffffff" ? c.catalog.colors[1] : c.catalog.colors[0]) : "#3d7bff";
 
+// Colours that read well as light: skip near-white and near-black, so a black-and-white club
+// still lights the arena (in silver) instead of turning it dark.
+function floorColors(colors?: [string, string]): [string, string] {
+  const lum = (h: string) => { const n = parseInt(h.slice(1), 16); return (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; };
+  const vivid = (colors ?? []).filter((c) => { const l = lum(c); return l > 0.12 && l < 0.92; });
+  const main = vivid[0] ?? "#8fa3c4";
+  const second = vivid[1] ?? (colors?.some((c) => lum(c) >= 0.92) ? "#e8eef8" : "#2a3550");
+  return [main, second];
+}
+
 export default async function Home() {
   const [clubs, all, table, posts, glances, upcoming] = await Promise.all([allClubs(), rounds(), standings(), publishedPosts(3), teamGlances(), upcomingGames(6)]);
   const round = currentRound(all);
   const games = round ? await resultsForRound(round.round) : [];
   const teams: TeamLite[] = clubs.map((c) => ({ key: c.key, code: c.code, name: c.name, place: [c.city, c.country].filter(Boolean).join(", "), crest: c.crest, color: colorOf(c), short: c.catalog?.short ?? (c.code ?? "").slice(0, 3) }));
+  const floor: FloorTeam[] = clubs.map((c) => { const [a, b] = floorColors(c.catalog?.colors); return { key: c.key, name: c.name, crest: c.crest, c1: a, c2: b }; });
   const ranks = Object.fromEntries(table.map((s, i) => [s.code ?? s.name, { rank: i + 1, won: s.won, lost: s.lost }]));
 
   return (
@@ -29,7 +40,7 @@ export default async function Home() {
             <div className="btns"><Link className="btn" href="#scores">This week&apos;s scores</Link><Link className="btn ghost" href="/start-here">New to the EuroLeague?</Link></div>
             <Link href="/watch" className="tipoff"><span>Most games tip off</span> <b>19:00–21:00 CET</b> <span>=</span> <b>1–3 PM ET</b> <span className="arr">→</span></Link>
           </div>
-          <GlassCourt />
+          <GlassCourt teams={floor} />
         </div>
       </section>
 
